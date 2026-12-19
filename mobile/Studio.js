@@ -1,3 +1,4 @@
+import { useTheme } from "./ui";
 import React, { useState, useRef } from "react";
 import {
   Image,
@@ -42,6 +43,8 @@ export const initial = {
   custom: null,
 };
 function Artwork({ item, onPress, style, hero }) {
+  const { s } = useTheme();
+
   const [title, category, source] = item;
   return (
     <Tap
@@ -86,6 +89,7 @@ function Artwork({ item, onPress, style, hero }) {
             bold
             style={[
               s.fill,
+              { color: "white" },
               hero ? { fontSize: 30, letterSpacing: -1 } : { fontSize: 16 },
             ]}
           >
@@ -98,6 +102,7 @@ function Artwork({ item, onPress, style, hero }) {
                 : "arrow-up-circle-outline"
             }
             size={hero ? 30 : 20}
+            color="white"
           />
         </View>
       </LinearGradient>
@@ -105,6 +110,8 @@ function Artwork({ item, onPress, style, hero }) {
   );
 }
 export function Explorer({ remix }) {
+  const { s } = useTheme();
+
   const [cat, set] = useState("All"),
     [query, search] = useState("");
   const items = looks.filter(
@@ -192,6 +199,8 @@ export function Options({ draft: d, patch, go, back }) {
   );
 }
 export function Studio({ draft: d, patch, go, run, user, refresh, busy }) {
+  const { s, accent, ink, gray, colors } = useTheme();
+
   const { width, height } = useWindowDimensions(),
     card = Math.min(width - 52, 490);
   const [cat, filter] = useState("Featured"),
@@ -307,7 +316,7 @@ export function Studio({ draft: d, patch, go, run, user, refresh, busy }) {
             gap: 3,
             padding: 4,
             borderRadius: 26,
-            backgroundColor: "#ffffff0d",
+            backgroundColor: colors.segment,
           },
         ]}
       >
@@ -346,7 +355,7 @@ export function Studio({ draft: d, patch, go, run, user, refresh, busy }) {
           <View
             style={{
               height: Math.max(200, Math.min(410, height * 0.34)),
-              backgroundColor: "#ffffff08",
+              backgroundColor: colors.image,
               borderRadius: 26,
               overflow: "hidden",
               justifyContent: "center",
@@ -440,7 +449,7 @@ export function Studio({ draft: d, patch, go, run, user, refresh, busy }) {
                   }}
                   style={{ paddingVertical: 8, paddingHorizontal: 6 }}
                 >
-                  <T bold style={{ color: cat === v ? "white" : gray }}>
+                  <T bold style={{ color: cat === v ? colors.text : gray }}>
                     {v}
                   </T>
                 </Tap>
@@ -487,7 +496,7 @@ export function Studio({ draft: d, patch, go, run, user, refresh, busy }) {
           {
             borderRadius: 28,
             borderWidth: 1,
-            borderColor: "#484453",
+            borderColor: colors.border,
             padding: 12,
             gap: 9,
           },
@@ -507,7 +516,7 @@ export function Studio({ draft: d, patch, go, run, user, refresh, busy }) {
           onChangeText={(prompt) => patch({ prompt })}
           style={{
             fontSize: 17,
-            color: "white",
+            color: colors.text,
             minHeight: 52,
             maxHeight: 125,
             padding: 6,

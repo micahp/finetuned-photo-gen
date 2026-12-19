@@ -4,10 +4,18 @@
     "slug": "fine-photos",
     "scheme": "finephotos",
     "version": "0.1.0",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#111017",
-    "ios": { "bundleIdentifier": "com.innovativehype.finephotos" },
-    "android": { "package": "com.innovativehype.finephotos" },
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#100f16",
+    "ios": {
+      "bundleIdentifier": "com.innovativehype.finephotos"
+    },
+    "android": {
+      "package": "com.innovativehype.finephotos",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive.png",
+        "backgroundColor": "#100f16"
+      }
+    },
     "plugins": [
       [
         "expo-image-picker",
@@ -18,7 +26,21 @@
         }
       ],
       "expo-video",
-      "expo-sharing"
-    ]
+      "expo-sharing",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/splash.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#100f16",
+          "dark": {
+            "image": "./assets/brand/splash.png",
+            "backgroundColor": "#100f16"
+          }
+        }
+      ]
+    ],
+    "icon": "./assets/brand/icon.png"
   }
 }

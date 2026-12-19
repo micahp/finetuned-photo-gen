@@ -1,3 +1,4 @@
+import { useTheme } from "./ui";
 import React, { useState, useEffect } from "react";
 import { Image, View, useWindowDimensions } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
@@ -18,6 +19,8 @@ import { api, absolute, appendPhoto } from "./api";
 import { pick, share, jpeg } from "./media";
 
 export function Gallery({ go, version }) {
+  const { s, colors } = useTheme();
+
   const [type, choose] = useState("Photos"),
     [page, setPage] = useState(1);
   const video = type === "Videos";
@@ -54,7 +57,7 @@ export function Gallery({ go, version }) {
                         aspectRatio: 0.86,
                         overflow: "hidden",
                         borderRadius: 20,
-                        backgroundColor: "#292632",
+                        backgroundColor: colors.field,
                         alignItems: "center",
                         justifyContent: "center",
                       }}
@@ -134,6 +137,8 @@ function Player({ uri }) {
   );
 }
 export function Preview({ item, run, openDraft, root, refresh }) {
+  const { s } = useTheme();
+
   const [result, set] = useState(item),
     [error, fail] = useState(""),
     [retry, bump] = useState(0),
@@ -249,6 +254,8 @@ export function Preview({ item, run, openDraft, root, refresh }) {
   );
 }
 export function NewModel({ run, root, refresh, item }) {
+  const { s } = useTheme();
+
   const [name, rename] = useState(item?.name || ""),
     [word, trigger] = useState(""),
     [photos, choose] = useState([]),
@@ -358,6 +365,8 @@ export function Models({
   version,
   openDraft,
 }) {
+  const { s, accent, colors } = useTheme();
+
   const [remove, confirm] = useState(false);
   const [query, search] = useState(""),
     [status, filter] = useState("All");
@@ -447,7 +456,7 @@ export function Models({
             <>
               <View style={s.panel}>
                 <T style={s.title}>{m.name || m.modelName || item.modelName}</T>
-                <T style={{ color: accent }}>{m.status}</T>
+                <T style={{ color: colors.accentText }}>{m.status}</T>
                 {!job && (
                   <>
                     <T muted>
@@ -474,7 +483,9 @@ export function Models({
                 )}
                 {typeof m.progress === "number" && (
                   <>
-                    <View style={{ backgroundColor: "#343241", height: 6 }}>
+                    <View
+                      style={{ backgroundColor: colors.progress, height: 6 }}
+                    >
                       <View
                         style={{
                           backgroundColor: accent,

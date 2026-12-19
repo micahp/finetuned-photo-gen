@@ -38,3 +38,7 @@ python3 -m http.server 8190 --bind 127.0.0.1 --directory dist-test
 ```
 
 Verify on iOS and Android against staging before release. Check session restoration and logout, denied permissions, image orientation, model uploads, credit deductions and failure paths, actual video playback, share-sheet downloads, and Stripe test checkout with a refreshed balance. Bundle exports and mocked browser tests do not establish these results.
+
+## Branding and appearance
+
+The header logo comes from the web app's public/favicon-transparent.png. The icon, Android adaptive foreground and native splash use the same artwork in assets/brand. The splash uses a dark background. The app opens in dark mode by default and remembers the theme selected with the sun or moon button. The light palette follows the web app's light surface and text colors and FineGen cyan accent.

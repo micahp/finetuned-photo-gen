@@ -1,4 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, {
+  useEffect,
+  useState,
+  useContext,
+  createContext,
+  useMemo,
+} from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ActivityIndicator,
   Pressable,
@@ -51,12 +58,103 @@ export const s = StyleSheet.create({
   thumb: { width: 58, height: 58, borderRadius: 14 },
   page: { gap: 16, padding: 18, paddingBottom: 40 },
 });
+const palettes = {
+  dark: {
+    text: "white",
+    muted: "#aaa6b8",
+    accent: "#cab4ff",
+    accentText: "#cab4ff",
+    ink: "#151120",
+    panel: "#211f2a",
+    field: "#292632",
+    pill: "#282532",
+    button: "#302d3b",
+    subtle: "#ddd9e9",
+    circle: "#ffffff13",
+    segment: "#ffffff0d",
+    image: "#ffffff08",
+    border: "#484453",
+    line: "#ffffff12",
+    sheet: "#25212f",
+    progress: "#343241",
+    gradient: ["#2b2243", "#13121c", "#100f16"],
+    base: ["#191723", "#100f16"],
+  },
+  light: {
+    text: "#0f172a",
+    muted: "#64748b",
+    accent: "#00dfd8",
+    accentText: "#087e80",
+    ink: "#0f172a",
+    panel: "#ffffff",
+    field: "#f1f5f9",
+    pill: "#e2e8f0",
+    button: "#e2e8f0",
+    subtle: "#334155",
+    circle: "#e2e8f0",
+    segment: "#e2e8f0",
+    image: "#f1f5f9",
+    border: "#cbd5e1",
+    line: "#e2e8f0",
+    sheet: "#ffffff",
+    progress: "#e2e8f0",
+    gradient: ["#ffffff", "#f8fafc", "#f1f5f9"],
+    base: ["#ffffff", "#f8fafc"],
+  },
+};
+const ThemeContext = createContext(null);
+export function useTheme() {
+  return useContext(ThemeContext);
+}
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState("dark");
+  useEffect(() => {
+    let active = true;
+    AsyncStorage.getItem("fine-photos-theme")
+      .then((v) => {
+        if (active && (v === "light" || v === "dark")) setTheme(v);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+  const change = (v) => {
+    setTheme(v);
+    AsyncStorage.setItem("fine-photos-theme", v).catch(() => {});
+  };
+  const value = useMemo(() => {
+    const colors = palettes[theme];
+    const styles = StyleSheet.create({
+      ...s,
+      panel: { ...s.panel, backgroundColor: colors.panel },
+      field: { ...s.field, backgroundColor: colors.field, color: colors.text },
+      pill: { ...s.pill, backgroundColor: colors.pill },
+      circle: { ...s.circle, backgroundColor: colors.circle },
+    });
+    return {
+      s: styles,
+      colors,
+      accent: colors.accent,
+      ink: colors.ink,
+      gray: colors.muted,
+      isDark: theme === "dark",
+      theme,
+      setTheme: change,
+    };
+  }, [theme]);
+  return (
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  );
+}
 export function T({ children, style, muted, bold, ...props }) {
+  const { gray, colors } = useTheme();
+
   return (
     <Text
       {...props}
       style={[
-        { color: muted ? gray : "white", fontSize: 15 },
+        { color: muted ? gray : colors.text, fontSize: 15 },
         bold && { fontWeight: "600" },
         style,
       ]}
@@ -65,8 +163,10 @@ export function T({ children, style, muted, bold, ...props }) {
     </Text>
   );
 }
-export function Icon({ name, size = 21, color = "white" }) {
-  return <Ionicons name={name} size={size} color={color} />;
+export function Icon({ name, size = 21, color }) {
+  const { colors } = useTheme();
+
+  return <Ionicons name={name} size={size} color={color || colors.text} />;
 }
 export function Tap({ style, children, disabled, ...props }) {
   return (
@@ -84,6 +184,8 @@ export function Tap({ style, children, disabled, ...props }) {
   );
 }
 export function Circle({ name, label, onPress, primary, disabled }) {
+  const { s, accent, ink, colors } = useTheme();
+
   return (
     <Tap
       accessibilityLabel={label}
@@ -91,11 +193,13 @@ export function Circle({ name, label, onPress, primary, disabled }) {
       disabled={disabled}
       style={[s.circle, primary && { backgroundColor: accent }]}
     >
-      <Icon name={name} color={primary ? ink : "white"} />
+      <Icon name={name} color={primary ? ink : colors.text} />
     </Tap>
   );
 }
 export function Button({ label, onPress, primary, danger, icon, disabled }) {
+  const { s, accent, ink, colors, isDark } = useTheme();
+
   return (
     <Tap
       onPress={onPress}
@@ -106,18 +210,31 @@ export function Button({ label, onPress, primary, danger, icon, disabled }) {
         {
           justifyContent: "center",
           minHeight: 50,
-          backgroundColor: primary ? accent : "#302d3b",
+          backgroundColor: primary ? accent : colors.button,
         },
       ]}
     >
-      {icon && <Icon name={icon} color={primary ? ink : "white"} />}
-      <T bold style={{ color: danger ? "#ff96aa" : primary ? ink : "white" }}>
+      {icon && <Icon name={icon} color={primary ? ink : colors.text} />}
+      <T
+        bold
+        style={{
+          color: danger
+            ? isDark
+              ? "#ff96aa"
+              : "#b91c1c"
+            : primary
+              ? ink
+              : colors.text,
+        }}
+      >
         {label}
       </T>
     </Tap>
   );
 }
 export function Row({ icon, label, detail, onPress }) {
+  const { s, accent, gray } = useTheme();
+
   return (
     <Tap onPress={onPress} style={[s.row, { minHeight: 50 }]}>
       {icon && <Icon color={accent} name={icon} />}
@@ -130,6 +247,8 @@ export function Row({ icon, label, detail, onPress }) {
   );
 }
 export function Field({ label, ...props }) {
+  const { s, gray } = useTheme();
+
   return (
     <TextInput
       style={s.field}
@@ -141,6 +260,8 @@ export function Field({ label, ...props }) {
   );
 }
 export function Page({ children, ...props }) {
+  const { s } = useTheme();
+
   return (
     <ScrollView
       keyboardShouldPersistTaps="handled"
@@ -165,6 +286,8 @@ export function Rail({ children }) {
   );
 }
 export function Choices({ values, value, change }) {
+  const { s, accent, ink, colors } = useTheme();
+
   return (
     <Rail>
       {values.map((v) => (
@@ -176,7 +299,7 @@ export function Choices({ values, value, change }) {
         >
           <T
             bold
-            style={{ fontSize: 14, color: value === v ? ink : "#ddd9e9" }}
+            style={{ fontSize: 14, color: value === v ? ink : colors.subtle }}
           >
             {v}
           </T>
@@ -186,6 +309,8 @@ export function Choices({ values, value, change }) {
   );
 }
 export function Data({ path, children, refresh = 0 }) {
+  const { s, accent } = useTheme();
+
   const [state, set] = useState({}),
     [retry, bump] = useState(0);
   useEffect(() => {

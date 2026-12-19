@@ -1,3 +1,4 @@
+import { useTheme } from "./ui";
 import React, { useState } from "react";
 import { Linking, View, Share, Switch } from "react-native";
 import { api, authenticate, logout } from "./api";
@@ -18,6 +19,8 @@ const plans = [
   ["Ultra", 99, 5000],
 ];
 export function Auth({ screen, run, go, signedIn, replace }) {
+  const { s } = useTheme();
+
   const register = screen === "Sign up";
   const [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
@@ -84,6 +87,8 @@ export function Auth({ screen, run, go, signedIn, replace }) {
   );
 }
 export function Guest({ go, screen }) {
+  const { s } = useTheme();
+
   return (
     <Page>
       <View style={s.panel}>
@@ -106,6 +111,8 @@ export function Guest({ go, screen }) {
   );
 }
 function Metrics({ data }) {
+  const { s } = useTheme();
+
   return (
     <View style={s.panel}>
       {Object.entries(data).map(([k, v]) => (
@@ -123,6 +130,8 @@ function Metrics({ data }) {
   );
 }
 function Billing({ user, run, go, version }) {
+  const { s, colors } = useTheme();
+
   const checkout = (plan) =>
     run(async () => {
       const { url } = await (plan
@@ -165,7 +174,7 @@ function Billing({ user, run, go, version }) {
                 onPress={() => go("Sign in")}
               />
             ) : active === name.toLowerCase() ? (
-              <T style={{ color: accent }}>Current plan</T>
+              <T style={{ color: colors.accentText }}>Current plan</T>
             ) : (
               price > 0 && (
                 <Button
@@ -196,6 +205,8 @@ function Billing({ user, run, go, version }) {
   );
 }
 export function Account(props) {
+  const { s, colors } = useTheme();
+
   const { screen, user, go, run, signOut, version } = props;
   if (screen === "Legal")
     return (
@@ -328,7 +339,7 @@ export function Account(props) {
         {({ data }) => (
           <>
             <Tap style={s.panel} onPress={() => go("Billing")}>
-              <T style={[s.title, { color: accent }]}>
+              <T style={[s.title, { color: colors.accentText }]}>
                 {data.user.credits} credits
               </T>
               <T>

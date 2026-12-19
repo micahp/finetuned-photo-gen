@@ -1,3 +1,4 @@
+import { useTheme } from "./ui";
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -12,19 +13,32 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import { T, Tap, Circle, Icon, Button, Page, s, accent, gray } from "./ui";
+import {
+  T,
+  Tap,
+  Circle,
+  Icon,
+  Button,
+  Page,
+  s,
+  accent,
+  gray,
+  ThemeProvider,
+} from "./ui";
 import { Studio, initial, Explorer, Options } from "./Studio";
 import { looks } from "./templates";
 import { Gallery, Preview, NewModel, Models } from "./Library";
 import { Auth, Guest, Account } from "./Account";
 import { api } from "./api";
 const tabs = {
-  Create: "aperture",
+  Create: "sparkles",
   Explorer: "compass",
   Gallery: "images",
   Account: "person-circle",
 };
 function Shell() {
+  const { s, accent, gray, colors, isDark, setTheme } = useTheme();
+
   const [stack, navigate] = useState([{ screen: "Create" }]),
     [draft, setDraft] = useState(initial),
     [user, setUser] = useState(null),
@@ -159,7 +173,7 @@ function Shell() {
               <View
                 style={{
                   maxHeight: "95%",
-                  backgroundColor: "#25212f",
+                  backgroundColor: colors.sheet,
                   borderTopLeftRadius: 32,
                   borderTopRightRadius: 32,
                 }}
@@ -232,14 +246,10 @@ function Shell() {
   }
   return (
     <LinearGradient
-      colors={
-        screen === "Create"
-          ? ["#2b2243", "#13121c", "#100f16"]
-          : ["#191723", "#100f16"]
-      }
+      colors={screen === "Create" ? colors.gradient : colors.base}
       style={s.fill}
     >
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
       <SafeAreaView
         style={[s.fill, { width: "100%", maxWidth: 640, alignSelf: "center" }]}
       >
@@ -252,7 +262,11 @@ function Shell() {
               <Circle label="Back" name="chevron-back" onPress={back} />
             )}
             {screen === "Create" && (
-              <Icon name="aperture" color={accent} size={30} />
+              <Image
+                source={require("./assets/brand/logo.png")}
+                style={{ width: 34, height: 34 }}
+                resizeMode="contain"
+              />
             )}
             <T style={[s.fill, s.title]}>
               {screen === "Create" ? "Fine Photos" : screen}
@@ -272,6 +286,15 @@ function Shell() {
                 <Circle label="Refresh" name="refresh" onPress={refresh} />
               )}
             {screen === "Create" && (
+              <Circle
+                label={
+                  isDark ? "Switch to light theme" : "Switch to dark theme"
+                }
+                name={isDark ? "sunny-outline" : "moon-outline"}
+                onPress={() => setTheme(isDark ? "light" : "dark")}
+              />
+            )}
+            {screen === "Create" && (
               <Tap
                 style={[s.row, s.pill, { gap: 6 }]}
                 onPress={() => go(user ? "Billing" : "Sign in")}
@@ -279,7 +302,7 @@ function Shell() {
                 <Icon
                   name={user ? "diamond-outline" : "person-outline"}
                   size={16}
-                  color={accent}
+                  color={colors.accentText}
                 />
                 <T bold>{user ? "Plan" : "Sign in"}</T>
               </Tap>
@@ -309,7 +332,7 @@ function Shell() {
                   paddingVertical: 10,
                   gap: 0,
                   borderTopWidth: 1,
-                  borderColor: "#ffffff12",
+                  borderColor: colors.line,
                 },
               ]}
             >
@@ -323,13 +346,13 @@ function Shell() {
                   <Icon
                     name={icon + (screen === name ? "" : "-outline")}
                     size={24}
-                    color={screen === name ? accent : gray}
+                    color={screen === name ? colors.accentText : gray}
                   />
                   <T
                     bold
                     style={{
                       fontSize: 12,
-                      color: screen === name ? accent : gray,
+                      color: screen === name ? colors.accentText : gray,
                     }}
                   >
                     {name}
@@ -358,7 +381,9 @@ function Shell() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <Shell />
+      <ThemeProvider>
+        <Shell />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

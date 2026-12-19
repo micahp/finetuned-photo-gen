@@ -99,6 +99,11 @@ const { chromium } = require("playwright");
   };
   try {
     await p.goto("http://localhost:8190");
+    await btn("Switch to light theme");
+    await p.getByRole("button", { name: "Switch to dark theme" }).waitFor();
+    await p.reload();
+    await p.getByRole("button", { name: "Switch to dark theme" }).waitFor();
+    await btn("Switch to dark theme");
     await snap("home");
     await click("Explorer");
     await snap("explore");
