@@ -10,7 +10,8 @@ const galleryQuerySchema = z.object({
   modelId: z.string().optional(),
   aspectRatio: z.string().optional(),
   status: z.enum(['processing', 'completed', 'failed']).optional(),
-  orderBy: z.enum(['createdAt', 'duration', 'creditsUsed']).default('createdAt'),
+  dateRange: z.enum(['today','week','month']).optional(),
+  orderBy: z.enum(['createdAt', 'duration', 'creditsUsed', 'prompt']).default('createdAt'),
   order: z.enum(['asc', 'desc']).default('desc')
 })
 
@@ -63,6 +64,8 @@ export async function GET(request: NextRequest) {
       where.status = status
     }
 
+    const days = query.dateRange === 'today' ? 1 : query.dateRange === 'week' ? 7 : query.dateRange === 'month' ? 30 : 0
+    if (days) where.createdAt = { gte: new Date(Date.now() - days * 86400000) }
     // Calculate pagination
     const offset = (page - 1) * limit
 
@@ -84,6 +87,7 @@ export async function GET(request: NextRequest) {
           duration: true,
           aspectRatio: true,
           fps: true,
+          motionLevel: true,
           width: true,
           height: true,
           fileSize: true,

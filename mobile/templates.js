@@ -87,3 +87,22 @@ export const tools = [
     "Remove the following object and naturally fill the space: ",
   ],
 ];
+
+tools.push(
+  [
+    "Business attire",
+    "shirt-outline",
+    "Change outfit to professional business attire",
+  ],
+  [
+    "Artistic style",
+    "color-palette-outline",
+    "Convert to artistic oil painting style",
+  ],
+  ["Vintage look", "camera-outline", "Add vintage film photography look"],
+  [
+    "Enhance portrait",
+    "sparkles-outline",
+    "Enhance portrait quality with professional lighting",
+  ],
+);

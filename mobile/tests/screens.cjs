@@ -42,6 +42,16 @@ const { chromium } = require("playwright");
       id: "im1",
       imageUrl: "https://test.invalid/media",
       prompt: "A studio shot",
+      generationParams: {
+        model: "FLUX-test",
+        seed: 0,
+        steps: 4,
+        aspectRatio: "16:9",
+      },
+      width: 1280,
+      height: 720,
+      creditsUsed: 0,
+      createdAt: "2026-12-19T12:00:00Z",
     };
     const routes = {
       "auth/session": { user },
@@ -55,6 +65,11 @@ const { chromium } = require("playwright");
           stats: { imagesGenerated: 5 },
         },
       },
+      "free-generation/remaining": { remaining: 3 },
+      "dashboard/usage-limits": {
+        data: { limits: { maxModels: 3, currentModels: 1 } },
+      },
+      "user/profile": { data: { name: "Test", email: "test@example.org" } },
       "dashboard/usage-analytics": {
         data: {
           currentPeriod: { creditsUsed: 3 },
@@ -132,6 +147,7 @@ const { chromium } = require("playwright");
       ["Password", "abc123456"],
     ])
       await p.getByPlaceholder(k).fill(v);
+    await p.getByLabel("Agree to terms").click();
     await click("Create account");
     await p.getByText("Plan", { exact: true }).waitFor();
     await btn("Create");
@@ -144,6 +160,9 @@ const { chromium } = require("playwright");
     await btn("Back");
     await click("Gallery");
     await btn("A studio shot");
+    await p.getByText("FLUX-test", { exact: true }).waitFor();
+    await p.getByText("1280 × 720 px", { exact: true }).waitFor();
+    await snap("gallery-details");
     await btn("Back");
     await click("Videos");
     await click("Account");

@@ -1,37 +1,54 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/next-auth'
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/next-auth";
+import { prisma } from "@/lib/db";
+import bcrypt from "bcryptjs";
+import { z } from "zod";
 
-// PUT /api/user/password
 export async function PUT(req: NextRequest) {
   try {
-    const session = await auth()
-    
-    if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const body = await req.json()
-    const { currentPassword, newPassword } = body
-    
-    // Basic validation
-    if (!currentPassword || !newPassword) {
-      return NextResponse.json({ error: 'Current and new passwords are required' }, { status: 400 })
-    }
-    
-    if (newPassword.length < 8) {
-      return NextResponse.json({ error: 'New password must be at least 8 characters long' }, { status: 400 })
-    }
-
-    // In a real app, you would:
-    // 1. Verify the current password against the stored hash
-    // 2. Hash the new password
-    // 3. Update the database
-    // For now, just log and return success
-    console.log('Password change for user:', session.user.email)
-
-    return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error('Password PUT error:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    const session = await auth();
+    if (!session?.user?.id)
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const body = z
+      .object({
+        currentPassword: z.string().min(1).max(1024),
+        newPassword: z.string().min(8).max(72),
+      })
+      .safeParse(await req.json());
+    if (!body.success || Buffer.byteLength(body.data.newPassword, "utf8") > 72)
+      return NextResponse.json(
+        {
+          error:
+            "Enter a current password and a new password of at least 8 characters (maximum 72 bytes)",
+        },
+        { status: 400 },
+      );
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { password: true },
+    });
+    if (
+      !user?.password ||
+      !(await bcrypt.compare(body.data.currentPassword, user.password))
+    )
+      return NextResponse.json(
+        { error: "Incorrect current password" },
+        { status: 403 },
+      );
+    const result = await prisma.user.updateMany({
+      where: { id: session.user.id, password: user.password },
+      data: { password: await bcrypt.hash(body.data.newPassword, 12) },
+    });
+    if (!result.count)
+      return NextResponse.json(
+        { error: "Password changed concurrently. Try again." },
+        { status: 409 },
+      );
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to update password" },
+      { status: 500 },
+    );
   }
-} 
+}

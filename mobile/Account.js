@@ -4,6 +4,7 @@ import { Linking, View, Share, Switch } from "react-native";
 import { api, authenticate, logout } from "./api";
 import { Data, Field, T, Row, Page, s, Button, accent, Tap } from "./ui";
 import policies from "./legal.json";
+import catalog from "./catalog.json";
 
 const legal = {
   "Privacy policy": "privacy",
@@ -12,12 +13,7 @@ const legal = {
   "Cookie policy": "cookies",
   "DMCA policy": "dmca",
 };
-const plans = [
-  ["Free", 0, 50],
-  ["Creator", 20, 500],
-  ["Pro", 40, 1000],
-  ["Ultra", 99, 5000],
-];
+const plans = catalog.plans;
 export function Auth({ screen, run, go, signedIn, replace }) {
   const { s } = useTheme();
 
@@ -25,7 +21,8 @@ export function Auth({ screen, run, go, signedIn, replace }) {
   const [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
     [name, setName] = useState(""),
-    [created, setCreated] = useState(false);
+    [created, setCreated] = useState(false),
+    [agree, setAgree] = useState(false);
   const signup = register && !created;
   async function submit() {
     const address = email.trim().toLowerCase();
@@ -71,9 +68,23 @@ export function Auth({ screen, run, go, signedIn, replace }) {
         value={password}
         onChangeText={setPassword}
       />
+      {signup && (
+        <View style={s.spread}>
+          <T style={{ flex: 1 }}>
+            I agree to the terms of service and privacy policy.
+          </T>
+          <Switch
+            accessibilityLabel="Agree to terms"
+            value={agree}
+            onValueChange={setAgree}
+          />
+        </View>
+      )}
       <Button
         primary
-        disabled={!email.trim() || !password || (signup && !name.trim())}
+        disabled={
+          !email.trim() || !password || (signup && (!agree || !name.trim()))
+        }
         label={signup ? "Create account" : "Sign in"}
         onPress={() => run(submit)}
       />
@@ -129,7 +140,7 @@ function Metrics({ data }) {
     </View>
   );
 }
-function Billing({ user, run, go, version }) {
+function Billing({ user, run, go, version, refresh }) {
   const { s, colors } = useTheme();
 
   const checkout = (plan) =>
@@ -151,6 +162,7 @@ function Billing({ user, run, go, version }) {
         {account && (
           <>
             <T style={s.title}>{account.credits} credits</T>
+            <Button label="Refresh subscription status" onPress={refresh} />
             <T muted>
               {active} · {account.subscriptionStatus}
             </T>
@@ -159,7 +171,7 @@ function Billing({ user, run, go, version }) {
             )}
           </>
         )}
-        {plans.map(([name, price, credits]) => (
+        {plans.map(({ name, price, credits, description, features }) => (
           <View style={s.panel} key={name}>
             <View style={s.spread}>
               <T bold style={{ fontSize: 20 }}>
@@ -167,7 +179,11 @@ function Billing({ user, run, go, version }) {
               </T>
               <T>${price} / month</T>
             </View>
+            <T muted>{description}</T>
             <T muted>{credits.toLocaleString()} credits per month</T>
+            {features.map((f) => (
+              <T key={f}>• {f}</T>
+            ))}
             {!account ? (
               <Button
                 label="Sign in to continue"
@@ -202,6 +218,144 @@ function Billing({ user, run, go, version }) {
         list()
       )}
     </Page>
+  );
+}
+function ProfileForm({ data, run }) {
+  const { s } = useTheme();
+  const [name, setName] = useState(data.name || ""),
+    [email, setEmail] = useState(data.email),
+    [savedEmail, setSavedEmail] = useState(data.email),
+    [password, setPassword] = useState(""),
+    [saved, setSaved] = useState(false);
+  return (
+    <View style={s.panel}>
+      <Field
+        label="Display name"
+        value={name}
+        onChangeText={(v) => {
+          setName(v);
+          setSaved(false);
+        }}
+      />
+      <Field
+        label="Email"
+        value={email}
+        onChangeText={(v) => {
+          setEmail(v);
+          setSaved(false);
+        }}
+        autoCapitalize="none"
+        keyboardType="email-address"
+      />
+      {email.trim().toLowerCase() !== savedEmail.toLowerCase() && (
+        <Field
+          label="Current password"
+          value={password}
+          secureTextEntry
+          onChangeText={setPassword}
+        />
+      )}
+      <Button
+        primary
+        label={saved ? "Saved" : "Save profile"}
+        disabled={!name.trim() || !email.trim()}
+        onPress={() =>
+          run(async () => {
+            const response = await api(
+              "user/profile",
+              { name, email, currentPassword: password || undefined },
+              "PUT",
+            );
+            setSavedEmail(response.data.email);
+            setPassword("");
+            setSaved(true);
+          })
+        }
+      />
+      <T muted>
+        Sign in again to refresh account identity after an email change.
+      </T>
+    </View>
+  );
+}
+function PasswordForm({ run }) {
+  const { s } = useTheme();
+  const [current, setCurrent] = useState(""),
+    [next, setNext] = useState(""),
+    [confirm, setConfirm] = useState(""),
+    [saved, setSaved] = useState(false);
+  return (
+    <View style={s.panel}>
+      <Field
+        label="Current password"
+        value={current}
+        onChangeText={setCurrent}
+        secureTextEntry
+      />
+      <Field
+        label="New password"
+        value={next}
+        onChangeText={setNext}
+        secureTextEntry
+      />
+      <Field
+        label="Confirm new password"
+        value={confirm}
+        onChangeText={setConfirm}
+        secureTextEntry
+      />
+      <Button
+        primary
+        label={saved ? "Password updated" : "Change password"}
+        disabled={!current || next.length < 8 || next !== confirm}
+        onPress={() =>
+          run(async () => {
+            await api(
+              "user/password",
+              { currentPassword: current, newPassword: next },
+              "PUT",
+            );
+            setCurrent("");
+            setNext("");
+            setConfirm("");
+            setSaved(true);
+          })
+        }
+      />
+    </View>
+  );
+}
+function NotificationForm({ data, run }) {
+  const { s } = useTheme();
+  const [settings, setSettings] = useState(data),
+    [saved, setSaved] = useState(false);
+  return (
+    <View style={s.panel}>
+      {Object.entries(settings).map(([k, v]) => (
+        <View key={k} style={s.spread}>
+          <T style={{ flex: 1, textTransform: "capitalize" }}>
+            {k.replace(/([A-Z])/g, " $1")}
+          </T>
+          <Switch
+            value={v}
+            onValueChange={(value) => {
+              setSettings((old) => ({ ...old, [k]: value }));
+              setSaved(false);
+            }}
+          />
+        </View>
+      ))}
+      <Button
+        primary
+        label={saved ? "Saved" : "Save preferences"}
+        onPress={() =>
+          run(async () => {
+            await api("user/settings", settings, "PUT");
+            setSaved(true);
+          })
+        }
+      />
+    </View>
   );
 }
 export function Account(props) {
@@ -246,6 +400,38 @@ export function Account(props) {
               <Metrics data={data.currentPeriod} />
               <T bold>All time</T>
               <Metrics data={data.allTime} />
+              <T bold>Usage trends</T>
+              {(data.usageTrends || []).map((t) => (
+                <View key={t.date} style={s.panel}>
+                  <T>{new Date(t.date).toLocaleDateString()}</T>
+                  <T muted>
+                    {t.creditsUsed} credits · {t.imagesGenerated} images
+                  </T>
+                  <View style={{ height: 6, backgroundColor: colors.progress }}>
+                    <View
+                      style={{
+                        height: 6,
+                        backgroundColor: colors.accentText,
+                        width:
+                          Math.min(
+                            100,
+                            (100 * t.creditsUsed) /
+                              Math.max(
+                                1,
+                                ...(data.usageTrends || []).map(
+                                  (x) => x.creditsUsed,
+                                ),
+                              ),
+                          ) + "%",
+                      }}
+                    />
+                  </View>
+                </View>
+              ))}
+              <T bold>Usage limits</T>
+              <Data path="dashboard/usage-limits" refresh={version}>
+                {(r) => <Metrics data={r.data.limits} />}
+              </Data>
               <T bold>Recent transactions</T>
               {data.recentTransactions.map((t) => (
                 <View style={s.panel} key={t.id}>
@@ -269,12 +455,12 @@ export function Account(props) {
         {row("Notifications", "notifications-outline")}
         <Row
           icon="download-outline"
-          label="Share account summary"
-          detail="Includes name, email and export date only"
+          label="Export account metadata"
+          detail="Account, images, videos and model records"
           onPress={() =>
             run(async () => {
-              const { user } = await api("user/export");
-              await Share.share({ message: JSON.stringify(user, null, 2) });
+              const data = await api("user/export");
+              await Share.share({ message: JSON.stringify(data, null, 2) });
             })
           }
         />
@@ -284,27 +470,26 @@ export function Account(props) {
   if (screen === "Notifications")
     return (
       <Page>
-        <T muted>
-          These are the server defaults. The service doesn’t save notification
-          changes yet.
-        </T>
         <Data path="user/settings">
-          {({ data }) => (
-            <>
-              {Object.entries(data).map(([k, v]) => (
-                <View style={s.spread} key={k}>
-                  <T style={{ textTransform: "capitalize" }}>
-                    {k.replace(/([A-Z])/g, " $1")}
-                  </T>
-                  <Switch disabled value={v} />
-                </View>
-              ))}
-            </>
-          )}
+          {({ data }) => <NotificationForm data={data} run={run} />}
         </Data>
       </Page>
     );
-  if (["Profile", "Password", "Delete account"].includes(screen))
+  if (screen === "Profile")
+    return (
+      <Page>
+        <Data path="user/profile">
+          {({ data }) => <ProfileForm data={data} run={run} />}
+        </Data>
+      </Page>
+    );
+  if (screen === "Password")
+    return (
+      <Page>
+        <PasswordForm run={run} />
+      </Page>
+    );
+  if (screen === "Delete account")
     return (
       <Page>
         {screen === "Profile" && (

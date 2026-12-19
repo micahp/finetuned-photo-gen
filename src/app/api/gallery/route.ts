@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/next-auth'
+import { Prisma } from '@/generated/prisma'
 import { prisma } from '@/lib/db'
 import { CloudflareImagesService } from '@/lib/cloudflare-images-service'
 
@@ -36,11 +37,23 @@ export async function GET(request: NextRequest) {
     const limit = Math.max(1, Math.min(100, parseInt(limitParam || '50') || 50)) // Max 100 to prevent abuse
     const offset = (page - 1) * limit
 
+    const where: Prisma.GeneratedImageWhereInput = { userId: session.user.id }
+    const search = searchParams.get('search')?.trim()
+    const model = searchParams.get('modelId')
+    const ratio = searchParams.get('aspectRatio')
+    const dateRange = searchParams.get('dateRange')
+    if (search) where.prompt = { contains: search, mode: 'insensitive' }
+    const filters: Prisma.GeneratedImageWhereInput[] = []
+    if (model) filters.push({ generationParams: { path: ['model'], equals: model } })
+    if (ratio) filters.push({ generationParams: { path: ['aspectRatio'], equals: ratio } })
+    if (filters.length) where.AND = filters
+    const days = dateRange === 'today' ? 1 : dateRange === 'week' ? 7 : dateRange === 'month' ? 30 : 0
+    if (days) where.createdAt = { gte: new Date(Date.now() - days * 86400000) }
+    const orderBy: Prisma.GeneratedImageOrderByWithRelationInput = searchParams.get('orderBy') === 'prompt'
+      ? { prompt: 'asc' } : { createdAt: searchParams.get('order') === 'asc' ? 'asc' : 'desc' }
     // Fetch user's generated images
     const images = await prisma.generatedImage.findMany({
-      where: {
-        userId: session.user.id
-      },
+      where,
       select: {
         id: true,
         prompt: true,
@@ -58,18 +71,14 @@ export async function GET(request: NextRequest) {
         creditsUsed: true,
         createdAt: true,
       },
-      orderBy: {
-        createdAt: 'desc'
-      },
+      orderBy,
       skip: offset,
       take: limit
     })
 
     // Get total count for pagination
     const totalCount = await prisma.generatedImage.count({
-      where: {
-        userId: session.user.id
-      }
+      where
     })
 
     return NextResponse.json({

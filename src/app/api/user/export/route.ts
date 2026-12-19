@@ -1,42 +1,82 @@
-import { NextResponse } from 'next/server'
-import { auth } from '@/lib/next-auth'
+import { NextResponse } from "next/server";
+import { auth } from "@/lib/next-auth";
+import { prisma } from "@/lib/db";
 
-// GET /api/user/export
 export async function GET() {
   try {
-    const session = await auth()
-    
-    if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    // In a real app, you would:
-    // 1. Fetch all user data (images, prompts, models, etc.)
-    // 2. Create a ZIP file with all the data
-    // 3. Return the ZIP as a download
-    
-    // For now, return a simple text file
-    const exportData = {
-      user: {
-        email: session.user.email,
-        name: session.user.name,
-        exportDate: new Date().toISOString()
+    const session = await auth();
+    if (!session?.user?.id)
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const userId = session.user.id;
+    const [user, images, videos, models] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+          name: true,
+          email: true,
+          createdAt: true,
+          subscriptionPlan: true,
+          subscriptionStatus: true,
+          credits: true,
+          emailPreferences: true,
+        },
+      }),
+      prisma.generatedImage.findMany({
+        where: { userId },
+        select: {
+          id: true,
+          prompt: true,
+          imageUrl: true,
+          generationParams: true,
+          creditsUsed: true,
+          createdAt: true,
+        },
+      }),
+      prisma.generatedVideo.findMany({
+        where: { userId },
+        select: {
+          id: true,
+          prompt: true,
+          videoUrl: true,
+          generationParams: true,
+          creditsUsed: true,
+          createdAt: true,
+        },
+      }),
+      prisma.userModel.findMany({
+        where: { userId },
+        select: {
+          id: true,
+          name: true,
+          triggerWord: true,
+          status: true,
+          createdAt: true,
+        },
+      }),
+    ]);
+    if (!user)
+      return NextResponse.json({ error: "Account not found" }, { status: 404 });
+    return NextResponse.json(
+      {
+        user,
+        images,
+        videos,
+        models,
+        exportDate: new Date().toISOString(),
+        note: "Metadata export. Media URLs may expire; binary files are not included.",
       },
-      note: "This is a placeholder export. In the real implementation, this would contain all your images, prompts, and model data."
-    }
-
-    const blob = new Blob([JSON.stringify(exportData, null, 2)], { 
-      type: 'application/json' 
-    })
-
-    return new NextResponse(blob, {
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Disposition': `attachment; filename="fine-photo-gen-export-${Date.now()}.json"`
-      }
-    })
-  } catch (error) {
-    console.error('Export GET error:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+      {
+        headers: {
+          "Cache-Control": "no-store",
+          "Content-Disposition":
+            'attachment; filename="fine-photos-export.json"',
+        },
+      },
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to export account data" },
+      { status: 500 },
+    );
   }
-} 
+}

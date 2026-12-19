@@ -11,6 +11,8 @@ export async function refreshJwt(token: JWT): Promise<JWT> {
     const refreshedUser = await prisma.user.findUnique({
       where: { id: token.sub },
       select: {
+        name: true,
+        email: true,
         credits: true,
         subscriptionStatus: true,
         subscriptionPlan: true,
@@ -35,6 +37,8 @@ export async function refreshJwt(token: JWT): Promise<JWT> {
         }
       }
       // Update token with fresh data
+      token.name = refreshedUser.name
+      token.email = refreshedUser.email
       token.credits = refreshedUser.credits
       token.subscriptionStatus = refreshedUser.subscriptionStatus
       token.subscriptionPlan = refreshedUser.subscriptionPlan

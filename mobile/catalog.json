@@ -1,0 +1,1498 @@
+{
+  "images": [
+    {
+      "id": "black-forest-labs/FLUX.1-schnell-Free",
+      "name": "FLUX.1 Schnell (Free)"
+    },
+    {
+      "id": "black-forest-labs/FLUX.1-schnell",
+      "name": "FLUX.1 Schnell (Turbo)"
+    },
+    {
+      "id": "black-forest-labs/FLUX.1-dev",
+      "name": "FLUX.1 Dev"
+    },
+    {
+      "id": "black-forest-labs/FLUX.1-pro",
+      "name": "FLUX.1 Pro"
+    },
+    {
+      "id": "black-forest-labs/FLUX1.1-pro",
+      "name": "FLUX 1.1 Pro"
+    },
+    {
+      "id": "black-forest-labs/FLUX.1-pro-v1.1-ultra",
+      "name": "FLUX.1 Pro v1.1 Ultra"
+    },
+    {
+      "id": "fal-ai/flux-2-pro",
+      "name": "Flux 2 Pro"
+    },
+    {
+      "id": "fal-ai/flux-2/klein/9b",
+      "name": "FLUX.2 Klein 9B"
+    },
+    {
+      "id": "openai/gpt-image-2",
+      "name": "GPT Image 2"
+    }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "description": "Perfect for trying out personalized AI",
+      "price": 0,
+      "credits": 50,
+      "maxModels": 0,
+      "features": [
+        "5 free images per day",
+        "0 personalized model slots",
+        "Basic style presets",
+        "Standard generation speed",
+        "Download in standard quality"
+      ]
+    },
+    {
+      "id": "creator",
+      "name": "Creator",
+      "description": "For content creators and social media",
+      "price": 20,
+      "credits": 500,
+      "maxModels": 3,
+      "features": [
+        "3 personalized models slots",
+        "All style presets & filters",
+        "Priority generation queue",
+        "HD quality downloads",
+        "Commercial usage rights",
+        "Email support"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "For professionals and businesses",
+      "price": 40,
+      "credits": 1000,
+      "maxModels": 10,
+      "features": [
+        "10 personalized models slots",
+        "Advanced style customization",
+        "Fastest generation speed",
+        "4K quality downloads coming soon",
+        "Batch generation (up to 10 images) coming soon",
+        "Priority support",
+        "Commercial usage rights",
+        "Early access to new features"
+      ]
+    },
+    {
+      "id": "ultra",
+      "name": "Ultra",
+      "description": "For teams and high-volume users",
+      "price": 99,
+      "credits": 5000,
+      "maxModels": 25,
+      "features": [
+        "25 personalized models slots",
+        "Advanced style customization",
+        "Fastest generation speed",
+        "4K quality downloads coming soon",
+        "Batch generation (up to 10 images) coming soon",
+        "Priority support",
+        "Commercial usage rights",
+        "Early access to new features"
+      ]
+    }
+  ],
+  "video": [
+    {
+      "id": "flux-3-text",
+      "name": "FLUX 3 – Text → Video",
+      "falModelId": "blackforestlabs/flux-3/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 25,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "audioMode": "optional",
+      "hasAudio": false,
+      "resolutionPricing": {
+        "720p": 25,
+        "1080p": 37
+      },
+      "isNew": true,
+      "draftSupport": true
+    },
+    {
+      "id": "flux-3-image",
+      "name": "FLUX 3 – Image → Video",
+      "falModelId": "blackforestlabs/flux-3/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 25,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "audioMode": "optional",
+      "hasAudio": false,
+      "resolutionPricing": {
+        "720p": 25,
+        "1080p": 37
+      },
+      "isNew": true,
+      "draftSupport": true
+    },
+    {
+      "id": "seedance-2-5-text",
+      "name": "Seedance 2.5 – Text → Video",
+      "falModelId": "bytedance/seedance-2.5/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 30,
+      "costPerSecond": 25,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "seedance-2-5-image",
+      "name": "Seedance 2.5 – Image → Video",
+      "falModelId": "bytedance/seedance-2.5/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 30,
+      "costPerSecond": 25,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "seedance-2-0-text",
+      "name": "Seedance 2.0 – Text → Video",
+      "falModelId": "bytedance/seedance-2.0/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 19,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "seedance-2-0-image",
+      "name": "Seedance 2.0 – Image → Video",
+      "falModelId": "bytedance/seedance-2.0/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 19,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "seedance-pro-text",
+      "name": "Seedance 1.0 Pro – Text → Video",
+      "falModelId": "fal-ai/bytedance/seedance/v1/pro/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 19,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "seedance-lite-image",
+      "name": "Seedance 1.0 Lite – Image → Video",
+      "falModelId": "fal-ai/bytedance/seedance/v1/lite/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 7,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "seedance-lite-text",
+      "name": "Seedance 1.0 Lite – Text → Video",
+      "falModelId": "fal-ai/bytedance/seedance/v1/lite/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 7,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "hailuo-02-pro-image",
+      "name": "Hailuo 02 Pro – Image → Video",
+      "falModelId": "fal-ai/minimax/hailuo-02/pro/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 15,
+      "costPerSecond": 12,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        6,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "hailuo-02-pro-text",
+      "name": "Hailuo 02 Pro – Text → Video",
+      "falModelId": "fal-ai/minimax/hailuo-02/pro/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 15,
+      "costPerSecond": 12,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        6,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "hailuo-02-standard-image",
+      "name": "Hailuo 02 Standard – Image → Video",
+      "falModelId": "fal-ai/minimax/hailuo-02/standard/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 15,
+      "costPerSecond": 8,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        6,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "hailuo-02-standard-text",
+      "name": "Hailuo 02 Standard – Text → Video",
+      "falModelId": "fal-ai/minimax/hailuo-02/standard/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 15,
+      "costPerSecond": 8,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        6,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "veo-3-text",
+      "name": "Veo 3 – Text → Video",
+      "falModelId": "fal-ai/veo3",
+      "mode": "text-to-video",
+      "maxDuration": 8,
+      "costPerSecond": 80,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 30,
+        "motionLevel": 6
+      },
+      "durationOptions": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "hasAudio": true
+    },
+    {
+      "id": "veo-3-fast-text",
+      "name": "Veo 3 Fast – Text → Video",
+      "falModelId": "fal-ai/veo3/fast",
+      "mode": "text-to-video",
+      "maxDuration": 8,
+      "costPerSecond": 50,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 30,
+        "motionLevel": 6
+      },
+      "durationOptions": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "hasAudio": true
+    },
+    {
+      "id": "kling-v3-pro-image",
+      "name": "Kling 3 Pro – Image → Video",
+      "falModelId": "fal-ai/kling-video/v3/pro/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 35,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "kling-v3-standard-image",
+      "name": "Kling 3 Standard – Image → Video",
+      "falModelId": "fal-ai/kling-video/v3/standard/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 14,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "kling-v2-5-turbo-pro-image",
+      "name": "Kling 2.5 Turbo Pro – Image → Video",
+      "falModelId": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 20,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "kling-v2-6-pro-image",
+      "name": "Kling 2.6 Pro – Image → Video",
+      "falModelId": "fal-ai/kling-video/v2.6/pro/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 16,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "audioMode": "none",
+      "hasAudio": false,
+      "isNew": true
+    },
+    {
+      "id": "kling-2.1-master-image",
+      "name": "Kling 2.1 Master – Image → Video",
+      "falModelId": "fal-ai/kling-video/v2.1/master/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 35,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "kling-2.1-pro-image",
+      "name": "Kling 2.1 Pro – Image → Video",
+      "falModelId": "fal-ai/kling-video/v2.1/pro/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 16,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "kling-2.1-standard-image",
+      "name": "Kling 2.1 Standard – Image → Video",
+      "falModelId": "fal-ai/kling-video/v2.1/standard/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 20,
+      "costPerSecond": 14,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "3:4",
+        "4:3"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "veo-2-text",
+      "name": "Veo 2 – Text → Video",
+      "falModelId": "fal-ai/veo2",
+      "mode": "text-to-video",
+      "maxDuration": 8,
+      "costPerSecond": 55,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16"
+      ],
+      "defaultParams": {
+        "fps": 30,
+        "motionLevel": 6
+      },
+      "durationOptions": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "veo-2-image",
+      "name": "Veo 2 – Image → Video",
+      "falModelId": "fal-ai/veo2/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 8,
+      "costPerSecond": 55,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16"
+      ],
+      "defaultParams": {
+        "fps": 30,
+        "motionLevel": 6
+      },
+      "durationOptions": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "stable-video-diffusion",
+      "name": "Stable Video Diffusion (No Prompt) – Image → Video",
+      "falModelId": "fal-ai/stable-video",
+      "mode": "image-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 3,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:5"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "ltx-video-13b-distilled",
+      "name": "LTX Video 13B 0.9.8 Distilled – Image → Video",
+      "falModelId": "fal-ai/ltxv-13b-098-distilled/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 5,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false,
+      "supportsStreamingLogs": true
+    },
+    {
+      "id": "wan-2.1",
+      "name": "WAN 2.1 – Image → Video",
+      "falModelId": "fal-ai/wan-i2v",
+      "mode": "image-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 25,
+      "description": "Wan-2.1 generates high-quality videos with strong motion diversity from a single image.",
+      "priceCostText": "Cost per 5-second clip: 125 credits (480p), 250 credits (720p).",
+      "baselineResolution": "480p",
+      "resolutionMultipliers": {
+        "720p": 2
+      },
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "wan-2.1-t2v",
+      "name": "WAN 2.1 – Text → Video",
+      "falModelId": "fal-ai/wan-t2v",
+      "mode": "text-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 25,
+      "description": "Wan-2.1 is a text-to-video model that generates high-quality videos with high visual quality and motion diversity from text prompts",
+      "priceCostText": "Cost per 5-second clip: 125 credits (480p), 250 credits (720p).",
+      "baselineResolution": "480p",
+      "resolutionMultipliers": {
+        "720p": 2
+      },
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "wan-flf2v",
+      "name": "WAN FLF2V – Image → Video",
+      "falModelId": "fal-ai/wan-flf2v",
+      "mode": "image-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 25,
+      "description": "WAN-flf2v bridges first & last frames to create smooth motion sequences.",
+      "priceCostText": "Cost per 5-second clip: 125 credits (480p), 250 credits (720p).",
+      "baselineResolution": "480p",
+      "resolutionMultipliers": {
+        "720p": 2
+      },
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false,
+      "avgGenerationTimeMinutes": 1
+    },
+    {
+      "id": "pixverse-v4.5",
+      "name": "Pixverse v4.5 – Image → Video",
+      "falModelId": "fal-ai/pixverse/v4.5/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 20,
+      "baselineResolution": "360p",
+      "resolutionMultipliers": {
+        "540p": 1,
+        "720p": 1.25,
+        "1080p": 2.5
+      },
+      "priceCostText": "Cost per 5-second clip: 100 credits (360/540p), 125 credits (720p), 250 credits (1080p).",
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false,
+      "avgGenerationTimeMinutes": 1
+    },
+    {
+      "id": "pixverse-v4.5-text",
+      "name": "Pixverse v4.5 – Text → Video",
+      "falModelId": "fal-ai/pixverse/v4.5/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 20,
+      "description": "Generate high-quality video clips from text prompts using PixVerse v4.5.",
+      "priceCostText": "Cost per 5-second clip: 100 credits (360/540p), 125 credits (720p), 250 credits (1080p).",
+      "baselineResolution": "360p",
+      "resolutionMultipliers": {
+        "540p": 1,
+        "720p": 1.25,
+        "1080p": 2.5
+      },
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false,
+      "avgGenerationTimeMinutes": 1
+    },
+    {
+      "id": "pixverse-v4.5-effects",
+      "name": "Pixverse v4.5 Effects – Image → Video",
+      "falModelId": "fal-ai/pixverse/v4.5/effects",
+      "mode": "image-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 20,
+      "description": "Generate stylised effects using PixVerse v4.5.",
+      "priceCostText": "Cost per 5-second clip: 100 credits (360/540p), 125 credits (720p), 250 credits (1080p).",
+      "baselineResolution": "360p",
+      "resolutionMultipliers": {
+        "540p": 1,
+        "720p": 1.25,
+        "1080p": 2.5
+      },
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false,
+      "avgGenerationTimeMinutes": 1
+    },
+    {
+      "id": "pixverse-v4.5-transition",
+      "name": "Pixverse v4.5 Transition – Image → Video",
+      "falModelId": "fal-ai/pixverse/v4.5/transition",
+      "mode": "image-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 20,
+      "description": "Create seamless transitions between images using PixVerse v4.5.",
+      "priceCostText": "Cost per 5-second clip: 100 credits (360/540p), 125 credits (720p), 250 credits (1080p).",
+      "baselineResolution": "360p",
+      "resolutionMultipliers": {
+        "540p": 1,
+        "720p": 1.25,
+        "1080p": 2.5
+      },
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false,
+      "avgGenerationTimeMinutes": 1
+    },
+    {
+      "id": "hunyuan-custom-512",
+      "name": "Hunyuan Custom 512p – Image → Video",
+      "falModelId": "fal-ai/hunyuan-custom",
+      "mode": "image-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 24,
+      "supportedAspectRatios": [
+        "1:1",
+        "4:5",
+        "9:16"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        5,
+        10
+      ],
+      "hasAudio": false,
+      "avgGenerationTimeMinutes": 4
+    },
+    {
+      "id": "magi-1",
+      "name": "MAGI-1 – Text → Video",
+      "falModelId": "fal-ai/magi",
+      "mode": "text-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 35,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 6
+      },
+      "durationOptions": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "hasAudio": false,
+      "avgGenerationTimeMinutes": 9
+    },
+    {
+      "id": "ltx-video-13b-dev-image",
+      "name": "LTX Video 13B Dev – Image → Video",
+      "falModelId": "fal-ai/ltx-video-13b-dev/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 25,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "ltx-video-v098-mc-image",
+      "name": "LTX Video 13B 0.9.8 MC – Image → Video",
+      "falModelId": "fal-ai/ltxv-13b-098-distilled/multiconditioning",
+      "mode": "image-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 5,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "minimax-video-01-text",
+      "name": "MiniMax Video-01 – Text → Video",
+      "falModelId": "fal-ai/minimax/video-01",
+      "mode": "text-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 12,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        6,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "minimax-video-01-live-image",
+      "name": "MiniMax Video-01 Live – Image → Video",
+      "falModelId": "fal-ai/minimax/video-01/image-to-video",
+      "mode": "image-to-video",
+      "maxDuration": 10,
+      "costPerSecond": 12,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 5
+      },
+      "durationOptions": [
+        6,
+        10
+      ],
+      "hasAudio": false
+    },
+    {
+      "id": "ltx-v098-text",
+      "name": "LTX Video 13B 0.9.8 Distilled – Text → Video",
+      "falModelId": "fal-ai/ltxv-13b-098-distilled",
+      "mode": "text-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 5,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false,
+      "supportsStreamingLogs": true
+    },
+    {
+      "id": "stable-video-diffusion-t2v",
+      "name": "Stable Video Diffusion – Text → Video",
+      "falModelId": "fal-ai/stable-video/text-to-video",
+      "mode": "text-to-video",
+      "maxDuration": 5,
+      "costPerSecond": 1,
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:5"
+      ],
+      "defaultParams": {
+        "fps": 24,
+        "motionLevel": 4
+      },
+      "durationOptions": [
+        5
+      ],
+      "hasAudio": false
+    }
+  ],
+  "advanced": {
+    "fast-svd": {
+      "above": [
+        "cond_aug",
+        "deep_cache",
+        "image_url",
+        "motion_bucket_id",
+        "fps",
+        "steps"
+      ],
+      "advanced": [
+        "seed"
+      ]
+    },
+    "fast-svd-lcm": {
+      "above": [
+        "motion_bucket_id",
+        "fps",
+        "steps",
+        "cond_aug",
+        "seed",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "hailuo-02-pro-image": {
+      "above": [
+        "prompt",
+        "prompt_optimizer",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "hailuo-02-standard-image": {
+      "above": [
+        "prompt",
+        "duration",
+        "prompt_optimizer",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "hunyuan-avatar": {
+      "above": [
+        "text",
+        "image_url",
+        "turbo_mode",
+        "audio_url",
+        "seed",
+        "num_inference_steps"
+      ],
+      "advanced": [
+        "num_frames"
+      ]
+    },
+    "kling-1.6-pro-image": {
+      "above": [
+        "prompt",
+        "duration",
+        "aspect_ratio",
+        "tail_image_url",
+        "image_url",
+        "negative_prompt"
+      ],
+      "advanced": [
+        "cfg_scale"
+      ]
+    },
+    "kling-2.0-master-image": {
+      "above": [
+        "prompt",
+        "duration",
+        "cfg_scale",
+        "negative_prompt",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "kling-2.1-master-image": {
+      "above": [
+        "prompt",
+        "duration",
+        "cfg_scale",
+        "negative_prompt",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "kling-2.1-pro-image": {
+      "above": [
+        "prompt",
+        "duration",
+        "cfg_scale",
+        "negative_prompt",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "ltx-13b-dev-extend": {
+      "above": [
+        "second_pass_skip_initial_steps",
+        "first_pass_num_inference_steps",
+        "frame_rate",
+        "prompt",
+        "reverse_video",
+        "expand_prompt"
+      ],
+      "advanced": [
+        "loras",
+        "second_pass_num_inference_steps",
+        "num_frames",
+        "enable_safety_checker",
+        "video",
+        "negative_prompt",
+        "resolution",
+        "aspect_ratio",
+        "constant_rate_factor",
+        "first_pass_skip_final_steps",
+        "seed"
+      ]
+    },
+    "ltx-preview-image": {
+      "above": [
+        "prompt",
+        "guidance_scale",
+        "seed",
+        "num_inference_steps",
+        "negative_prompt",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "ltx-v098-text": {
+      "above": [
+        "prompt",
+        "resolution",
+        "aspect_ratio",
+        "expand_prompt",
+        "seed",
+        "num_inference_steps"
+      ],
+      "advanced": [
+        "negative_prompt"
+      ]
+    },
+    "ltx-video-13b-dev-extend": {
+      "above": [
+        "second_pass_skip_initial_steps",
+        "first_pass_num_inference_steps",
+        "frame_rate",
+        "prompt",
+        "reverse_video",
+        "expand_prompt"
+      ],
+      "advanced": [
+        "loras",
+        "second_pass_num_inference_steps",
+        "num_frames",
+        "enable_safety_checker",
+        "video",
+        "negative_prompt",
+        "resolution",
+        "aspect_ratio",
+        "constant_rate_factor",
+        "first_pass_skip_final_steps",
+        "seed"
+      ]
+    },
+    "ltx-video-13b-dev-image": {
+      "above": [
+        "second_pass_skip_initial_steps",
+        "first_pass_num_inference_steps",
+        "frame_rate",
+        "prompt",
+        "reverse_video",
+        "expand_prompt"
+      ],
+      "advanced": [
+        "loras",
+        "second_pass_num_inference_steps",
+        "num_frames",
+        "enable_safety_checker",
+        "negative_prompt",
+        "resolution",
+        "aspect_ratio",
+        "image_url",
+        "constant_rate_factor",
+        "first_pass_skip_final_steps",
+        "seed"
+      ]
+    },
+    "ltx-video-v098-mc-image": {
+      "above": [
+        "prompt",
+        "resolution",
+        "aspect_ratio",
+        "expand_prompt",
+        "images",
+        "videos"
+      ],
+      "advanced": [
+        "seed",
+        "num_inference_steps",
+        "negative_prompt"
+      ]
+    },
+    "pixverse-v4.5-effects": {
+      "above": [
+        "negative_prompt",
+        "resolution",
+        "duration",
+        "effect",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "pixverse-v4.5-text": {
+      "above": [
+        "prompt",
+        "aspect_ratio",
+        "resolution",
+        "style",
+        "duration",
+        "seed"
+      ],
+      "advanced": [
+        "negative_prompt"
+      ]
+    },
+    "seedance-lite-text": {
+      "above": [
+        "prompt",
+        "duration",
+        "aspect_ratio",
+        "resolution",
+        "seed",
+        "camera_fixed"
+      ],
+      "advanced": []
+    },
+    "seedance-pro-text": {
+      "above": [
+        "prompt",
+        "duration",
+        "aspect_ratio",
+        "resolution",
+        "seed",
+        "camera_fixed"
+      ],
+      "advanced": []
+    },
+    "stable-video-diffusion": {
+      "above": [
+        "motion_bucket_id",
+        "fps",
+        "cond_aug",
+        "seed",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "veo-2-image": {
+      "above": [
+        "prompt",
+        "duration",
+        "aspect_ratio",
+        "image_url"
+      ],
+      "advanced": []
+    },
+    "veo-2-text": {
+      "above": [
+        "prompt",
+        "duration",
+        "aspect_ratio",
+        "seed",
+        "negative_prompt",
+        "enhance_prompt"
+      ],
+      "advanced": []
+    },
+    "veo-3-fast-text": {
+      "above": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "generate_audio",
+        "resolution",
+        "seed"
+      ],
+      "advanced": [
+        "negative_prompt",
+        "enhance_prompt"
+      ]
+    },
+    "veo-3-text": {
+      "above": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "generate_audio",
+        "resolution",
+        "seed"
+      ],
+      "advanced": [
+        "negative_prompt",
+        "enhance_prompt"
+      ]
+    },
+    "wan-2.1": {
+      "above": [
+        "prompt",
+        "shift",
+        "acceleration",
+        "frames_per_second",
+        "enable_safety_checker",
+        "num_frames"
+      ],
+      "advanced": [
+        "negative_prompt",
+        "resolution",
+        "aspect_ratio",
+        "image_url",
+        "enable_prompt_expansion",
+        "seed",
+        "guide_scale",
+        "num_inference_steps"
+      ]
+    },
+    "wan-2.1-t2v": {
+      "above": [
+        "prompt",
+        "resolution",
+        "aspect_ratio",
+        "enable_prompt_expansion",
+        "turbo_mode",
+        "frames_per_second"
+      ],
+      "advanced": [
+        "enable_safety_checker",
+        "num_frames",
+        "seed",
+        "negative_prompt",
+        "num_inference_steps"
+      ]
+    },
+    "wan-flf2v": {
+      "above": [
+        "prompt",
+        "shift",
+        "acceleration",
+        "frames_per_second",
+        "enable_safety_checker",
+        "start_image_url"
+      ],
+      "advanced": [
+        "end_image_url",
+        "negative_prompt",
+        "num_frames",
+        "resolution",
+        "aspect_ratio",
+        "enable_prompt_expansion",
+        "seed",
+        "guide_scale",
+        "num_inference_steps"
+      ]
+    }
+  }
+}

@@ -54,6 +54,7 @@ export default function SettingsPage() {
   // Profile form state
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [profilePassword, setProfilePassword] = useState('')
   
   // Password form state
   const [currentPassword, setCurrentPassword] = useState('')
@@ -98,12 +99,13 @@ export default function SettingsPage() {
       const response = await fetch('/api/user/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email })
+        body: JSON.stringify({ name, email, currentPassword: profilePassword || undefined })
       })
 
       const result = await response.json()
 
       if (result.success) {
+        setProfilePassword('')
         await update() // Refresh session
         toast.success('Profile updated successfully')
       } else {
@@ -368,6 +370,12 @@ export default function SettingsPage() {
                     </div>
                   </div>
                   
+                  {email.trim().toLowerCase() !== (session.user.email || '').toLowerCase() && (
+                    <div className="space-y-2">
+                      <Label htmlFor="profile-password">Current password</Label>
+                      <Input id="profile-password" type="password" autoComplete="current-password" required value={profilePassword} onChange={(e) => setProfilePassword(e.target.value)} />
+                    </div>
+                  )}
                   <Button type="submit" disabled={loading}>
                     {loading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
                     <Save className="h-4 w-4 mr-2" />

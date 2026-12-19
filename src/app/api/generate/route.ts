@@ -502,6 +502,9 @@ export async function POST(request: NextRequest) {
           width: imageWidth,
           height: imageHeight,
           generationDuration,
+          generationParams: generatedImage.generationParams,
+          creditsUsed: generatedImage.creditsUsed,
+          fileSize: generatedImage.fileSize,
           createdAt: generatedImage.createdAt,
           userModel: selectedUserModel ? {
             id: selectedUserModel.id,

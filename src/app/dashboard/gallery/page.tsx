@@ -770,9 +770,17 @@ export default function GalleryPage() {
                   <Button
                     variant="destructive"
                     size="sm"
-                    onClick={() => {
-                      // TODO: Implement video deletion
-                      alert(`Deleting ${selectedVideos.size} videos... (not implemented)`);
+                    onClick={async () => {
+                      if (!window.confirm('Remove selected completed or failed videos from your gallery?')) return;
+                      const removed = new Set<string>();
+                      try {
+                        for (const id of selectedVideos) {
+                          const response = await fetch(`/api/video/gallery/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                          if (!response.ok) throw new Error('Some videos could not be removed');
+                          removed.add(id);
+                        }
+                      } catch (error) { toast.error(error instanceof Error ? error.message : 'Video removal failed'); }
+                      finally { setVideos(prev => prev.filter(video => !removed.has(video.id))); setSelectedVideos(new Set()); }
                     }}
                     className="flex items-center gap-2"
                   >

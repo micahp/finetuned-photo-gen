@@ -16,14 +16,44 @@ import {
   accent,
 } from "./ui";
 import { api, absolute, appendPhoto } from "./api";
+import * as Clipboard from "expo-clipboard";
+import { detailRows } from "./details";
+import catalog from "./catalog.json";
 import { pick, share, jpeg } from "./media";
 
-export function Gallery({ go, version }) {
+export function Gallery({ go, version, run, refresh }) {
   const { s, colors } = useTheme();
 
   const [type, choose] = useState("Photos"),
     [page, setPage] = useState(1);
   const video = type === "Videos";
+  const [search, setSearch] = useState(""),
+    [query, setQuery] = useState(""),
+    [ratio, setRatio] = useState("All"),
+    [model, setModel] = useState("All"),
+    [date, setDate] = useState("All"),
+    [sort, setSort] = useState("Newest"),
+    [layout, setLayout] = useState("Grid"),
+    [filters, setFilters] = useState(false),
+    [selecting, setSelecting] = useState(false),
+    [selected, select] = useState([]),
+    [confirmDelete, setConfirmDelete] = useState(false);
+  function reset() {
+    setPage(1);
+    select([]);
+    setConfirmDelete(false);
+  }
+  const queryParams = new URLSearchParams({ page: String(page), limit: "24" });
+  if (query) queryParams.set("search", query);
+  if (ratio !== "All") queryParams.set("aspectRatio", ratio);
+  if (model !== "All") queryParams.set("modelId", model);
+  if (date !== "All") queryParams.set("dateRange", date.toLowerCase());
+  if (sort === "Oldest") queryParams.set("order", "asc");
+  if (sort === "Prompt A–Z") {
+    queryParams.set("orderBy", "prompt");
+    queryParams.set("order", "asc");
+  }
+
   return (
     <Page>
       <Choices
@@ -31,12 +61,123 @@ export function Gallery({ go, version }) {
         value={type}
         change={(v) => {
           choose(v);
-          setPage(1);
+          setModel("All");
+          setSelecting(false);
+          reset();
         }}
       />
+      <Field
+        label="Search by prompt"
+        value={search}
+        onChangeText={setSearch}
+        onSubmitEditing={() => {
+          setQuery(search.trim());
+          reset();
+        }}
+        returnKeyType="search"
+      />
+      <View style={s.row}>
+        <Button
+          label="Search"
+          onPress={() => {
+            setQuery(search.trim());
+            reset();
+          }}
+        />
+        <Button
+          label={filters ? "Hide filters" : "Filters"}
+          onPress={() => setFilters(!filters)}
+        />
+        <Button
+          label={selecting ? "Done" : "Select"}
+          onPress={() => {
+            setSelecting(!selecting);
+            select([]);
+            setConfirmDelete(false);
+          }}
+        />
+      </View>
+      {filters && (
+        <View style={s.panel}>
+          <T bold>Model</T>
+          <Choices
+            values={[
+              "All",
+              ...(video ? catalog.video : catalog.images).map((m) => m.id),
+            ]}
+            value={model}
+            change={(v) => {
+              setModel(v);
+              reset();
+            }}
+          />
+          <T bold>Aspect ratio</T>
+          <Choices
+            values={["All", "1:1", "16:9", "9:16", "3:4", "4:3", "4:5"]}
+            value={ratio}
+            change={(v) => {
+              setRatio(v);
+              reset();
+            }}
+          />
+          <T bold>Date</T>
+          <Choices
+            values={["All", "Today", "Week", "Month"]}
+            value={date}
+            change={(v) => {
+              setDate(v);
+              reset();
+            }}
+          />
+          <T bold>Sort</T>
+          <Choices
+            values={["Newest", "Oldest", "Prompt A–Z"]}
+            value={sort}
+            change={(v) => {
+              setSort(v);
+              reset();
+            }}
+          />
+        </View>
+      )}
+      <Choices
+        values={["Grid", "Wide", "List"]}
+        value={layout}
+        change={setLayout}
+      />
+      {selecting && (
+        <View style={s.panel}>
+          <T>{selected.length} selected</T>
+          {
+            <Button
+              danger
+              disabled={!selected.length}
+              label={
+                confirmDelete ? "Confirm delete selected" : "Delete selected"
+              }
+              onPress={() =>
+                confirmDelete
+                  ? run(async () => {
+                      for (const id of selected)
+                        await api(
+                          (video ? "video/" : "") +
+                            "gallery/" +
+                            encodeURIComponent(id),
+                          undefined,
+                          "DELETE",
+                        );
+                      reset();
+                      refresh();
+                    })
+                  : setConfirmDelete(true)
+              }
+            />
+          }
+        </View>
+      )}
       <Data
         refresh={version}
-        path={(video ? "video/" : "") + "gallery?page=" + page + "&limit=24"}
+        path={(video ? "video/" : "") + "gallery?" + queryParams.toString()}
       >
         {(data) => {
           const items = video ? data.videos : data.images;
@@ -51,10 +192,26 @@ export function Gallery({ go, version }) {
                     <Tap
                       key={item.id}
                       accessibilityLabel={item.prompt || "View generation"}
-                      onPress={() => go("Preview", { ...item, video })}
+                      onPress={() =>
+                        selecting
+                          ? (select((old) =>
+                              old.includes(item.id)
+                                ? old.filter((x) => x !== item.id)
+                                : [...old, item.id],
+                            ),
+                            setConfirmDelete(false))
+                          : go("Preview", { ...item, video })
+                      }
                       style={{
-                        width: "48%",
-                        aspectRatio: 0.86,
+                        width: layout === "Grid" ? "48%" : "100%",
+                        aspectRatio:
+                          layout === "Wide"
+                            ? 1.7
+                            : layout === "List"
+                              ? 3
+                              : 0.86,
+                        borderWidth: selected.includes(item.id) ? 3 : 0,
+                        borderColor: colors.accentText,
                         overflow: "hidden",
                         borderRadius: 20,
                         backgroundColor: colors.field,
@@ -70,6 +227,22 @@ export function Gallery({ go, version }) {
                       ) : (
                         <Icon name="film-outline" />
                       )}
+                      {layout === "List" && (
+                        <View
+                          style={{
+                            position: "absolute",
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            backgroundColor: "#151120cc",
+                            padding: 8,
+                          }}
+                        >
+                          <T style={{ color: "white" }} numberOfLines={2}>
+                            {item.prompt}
+                          </T>
+                        </View>
+                      )}
                       {video && (
                         <View
                           style={{
@@ -81,7 +254,7 @@ export function Gallery({ go, version }) {
                             borderRadius: 12,
                           }}
                         >
-                          <T>{item.status}</T>
+                          <T style={{ color: "white" }}>{item.status}</T>
                         </View>
                       )}
                     </Tap>
@@ -203,7 +376,42 @@ export function Preview({ item, run, openDraft, root, refresh }) {
           )}
         </View>
       )}
-      <T>{result.prompt}</T>
+      <View style={s.panel}>
+        <T bold>Prompt</T>
+        <T selectable>{result.prompt || "No prompt recorded"}</T>
+        <Button
+          label="Copy prompt"
+          disabled={!result.prompt}
+          onPress={() => run(() => Clipboard.setStringAsync(result.prompt))}
+        />
+      </View>
+      {!!result.logs && (
+        <View style={s.panel}>
+          <T bold>Generation logs</T>
+          <T selectable>
+            {typeof result.logs === "string"
+              ? result.logs
+              : JSON.stringify(result.logs, null, 2)}
+          </T>
+        </View>
+      )}
+      {typeof result.progress === "number" && (
+        <T muted>Progress: {result.progress}%</T>
+      )}
+      <View style={s.panel}>
+        <T style={s.title}>Generation details</T>
+        {detailRows(result).map(([label, value]) => (
+          <View key={label} style={[s.spread, { alignItems: "flex-start" }]}>
+            <T muted>{label}</T>
+            <T selectable style={{ flex: 1, textAlign: "right" }}>
+              {String(value)}
+            </T>
+          </View>
+        ))}
+        {!detailRows(result).length && (
+          <T muted>Metadata unavailable for this generation.</T>
+        )}
+      </View>
       {!!uri && (
         <Button
           primary
@@ -235,14 +443,27 @@ export function Preview({ item, run, openDraft, root, refresh }) {
           })
         }
       />
-      {!video && result.imageUrl && (
+      {((!video && result.imageUrl) ||
+        (video && result.status !== "processing" && result.id)) && (
         <Button
           danger
-          label={remove ? "Confirm permanent deletion" : "Delete image"}
+          label={
+            remove
+              ? "Confirm removal"
+              : video
+                ? "Remove video from gallery"
+                : "Delete image"
+          }
           onPress={() =>
             remove
               ? run(async () => {
-                  await api("gallery/" + result.id, undefined, "DELETE");
+                  await api(
+                    (video ? "video/" : "") +
+                      "gallery/" +
+                      encodeURIComponent(result.id),
+                    undefined,
+                    "DELETE",
+                  );
                   refresh();
                   root("Gallery");
                 })
@@ -262,6 +483,20 @@ export function NewModel({ run, root, refresh, item }) {
     [model, set] = useState(item),
     [uploaded, store] = useState([]),
     [stage, progress] = useState("");
+  const [description, describe] = useState(""),
+    [base, setBase] = useState("black-forest-labs/FLUX.1-dev"),
+    [steps, setSteps] = useState("1000"),
+    [rate, setRate] = useState("0.0001"),
+    [rank, setRank] = useState("16");
+  const valid =
+    Number(steps) >= 500 &&
+    Number(steps) <= 3000 &&
+    Number.isInteger(Number(steps)) &&
+    Number(rate) >= 0.0001 &&
+    Number(rate) <= 0.01 &&
+    Number(rank) >= 8 &&
+    Number(rank) <= 128 &&
+    Number.isInteger(Number(rank));
   async function train() {
     try {
       progress("Preparing model…");
@@ -270,6 +505,8 @@ export function NewModel({ run, root, refresh, item }) {
         (
           await api("models/create", {
             name: name.trim(),
+            description: description.trim() || undefined,
+            baseModel: base,
             triggerWord: word.trim() || undefined,
             skipTraining: true,
           })
@@ -296,6 +533,11 @@ export function NewModel({ run, root, refresh, item }) {
       await api("models/start-training", {
         modelId: current.id,
         trainingImages: files,
+        trainingParams: {
+          steps: Number(steps),
+          learningRate: Number(rate),
+          loraRank: Number(rank),
+        },
       });
       refresh();
       root("Training");
@@ -322,6 +564,41 @@ export function NewModel({ run, root, refresh, item }) {
           onChangeText={trigger}
         />
       )}
+      {!model && (
+        <>
+          <Field
+            label="Description (optional)"
+            value={description}
+            onChangeText={describe}
+          />
+          <T bold>Base model</T>
+          <Choices
+            values={["black-forest-labs/FLUX.1-dev", "stability-ai/sdxl"]}
+            value={base}
+            change={setBase}
+          />
+        </>
+      )}
+      <T bold>Training configuration</T>
+      <T muted>Steps (500–3000), learning rate (0.0001–0.01), rank (8–128)</T>
+      <Field
+        label="Training steps"
+        value={steps}
+        onChangeText={setSteps}
+        keyboardType="numeric"
+      />
+      <Field
+        label="Learning rate"
+        value={rate}
+        onChangeText={setRate}
+        keyboardType="decimal-pad"
+      />
+      <Field
+        label="LoRA rank"
+        value={rank}
+        onChangeText={setRank}
+        keyboardType="numeric"
+      />
       <Button
         icon="images-outline"
         disabled={!!uploaded.length}
@@ -348,7 +625,11 @@ export function NewModel({ run, root, refresh, item }) {
         primary
         label={stage || "Upload and start training"}
         disabled={
-          !name.trim() || photos.length < 10 || photos.length > 20 || !!stage
+          !valid ||
+          !name.trim() ||
+          photos.length < 10 ||
+          photos.length > 20 ||
+          !!stage
         }
         onPress={() => run(train)}
       />
@@ -394,22 +675,27 @@ export function Models({
         {(data) => {
           if (!detail) {
             const all = training ? data.jobs : data.models;
-            const rows = admin
-              ? all.filter(
-                  (m) =>
-                    (status === "All" || m.status === status) &&
-                    [m.name, m.userEmail]
-                      .join(" ")
-                      .toLowerCase()
-                      .includes(query.toLowerCase()),
-                )
-              : all;
+            const rows =
+              admin || training
+                ? all.filter(
+                    (m) =>
+                      (status === "All" || m.status === status) &&
+                      [m.name, m.modelName, m.id, m.userEmail]
+                        .join(" ")
+                        .toLowerCase()
+                        .includes(query.toLowerCase()),
+                  )
+                : all;
             return (
               <View style={s.panel}>
-                {admin && (
+                {(admin || training) && (
                   <>
                     <Field
-                      label="Search models or owners"
+                      label={
+                        admin
+                          ? "Search models or owners"
+                          : "Search training jobs"
+                      }
                       value={query}
                       onChangeText={search}
                     />
@@ -479,6 +765,65 @@ export function Models({
                         </Tap>
                       ))}
                     </View>
+                  </>
+                )}
+                {!job && (
+                  <>
+                    <T bold>Model information</T>
+                    {[
+                      "description",
+                      "triggerWord",
+                      "baseModel",
+                      "validationStatus",
+                      "validationError",
+                      "huggingfaceRepo",
+                      "trainingCompletedAt",
+                    ].map(
+                      (k) =>
+                        m[k] != null && (
+                          <T key={k}>
+                            {k.replace(/([A-Z])/g, " $1")}: {String(m[k])}
+                          </T>
+                        ),
+                    )}
+                    <T bold>Training images</T>
+                    {m.trainingImages?.map((img) => (
+                      <T muted key={img.id}>
+                        {img.originalFilename} ·{" "}
+                        {img.fileSize
+                          ? Math.round(img.fileSize / 1024) + " KB"
+                          : ""}
+                      </T>
+                    ))}
+                  </>
+                )}
+                {job && (
+                  <>
+                    <T bold>Training configuration</T>
+                    {Object.entries(m.trainingParams || {}).map(
+                      ([key, value]) => (
+                        <T key={key}>
+                          {key}: {String(value)}
+                        </T>
+                      ),
+                    )}
+                    <T muted>
+                      {m.trainingImages ?? "—"} photos · {m.creditsUsed ?? "—"}{" "}
+                      credits
+                    </T>
+                    {m.error && <T>{String(m.error)}</T>}
+                    {m.logs && (
+                      <>
+                        <T bold>Training logs</T>
+                        <T selectable>{String(m.logs)}</T>
+                      </>
+                    )}
+                    {m.debugData && (
+                      <>
+                        <T bold>Debug data</T>
+                        <T selectable>{JSON.stringify(m.debugData, null, 2)}</T>
+                      </>
+                    )}
                   </>
                 )}
                 {typeof m.progress === "number" && (

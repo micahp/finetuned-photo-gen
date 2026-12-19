@@ -1,34 +1,72 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/next-auth'
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/next-auth";
+import { prisma } from "@/lib/db";
+import bcrypt from "bcryptjs";
+import { z } from "zod";
 
-// PUT /api/user/profile
+export async function GET() {
+  const session = await auth();
+  if (!session?.user?.id)
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { name: true, email: true, createdAt: true },
+  });
+  return user
+    ? NextResponse.json({ success: true, data: user })
+    : NextResponse.json({ error: "Account not found" }, { status: 404 });
+}
+
 export async function PUT(req: NextRequest) {
   try {
-    const session = await auth()
-    
-    if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const body = await req.json()
-    const { name, email } = body
-    
-    // Basic validation
-    if (!name || name.trim().length === 0) {
-      return NextResponse.json({ error: 'Name is required' }, { status: 400 })
-    }
-    
-    if (!email || !email.includes('@')) {
-      return NextResponse.json({ error: 'Valid email is required' }, { status: 400 })
-    }
-
-    // In a real app, update the database
-    // For now, just log and return success
-    console.log('Profile update for user:', session.user.email, { name, email })
-
-    return NextResponse.json({ success: true })
+    const session = await auth();
+    if (!session?.user?.id)
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const parsed = z
+      .object({
+        name: z.string().trim().min(1).max(100),
+        email: z.string().trim().email().max(254),
+        currentPassword: z.string().max(1024).optional(),
+      })
+      .safeParse(await req.json());
+    if (!parsed.success)
+      return NextResponse.json(
+        { error: "Invalid profile information" },
+        { status: 400 },
+      );
+    const { name, currentPassword } = parsed.data;
+    const email = parsed.data.email.toLowerCase();
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { email: true, password: true },
+    });
+    if (!user)
+      return NextResponse.json({ error: "Account not found" }, { status: 404 });
+    if (
+      email !== user.email.toLowerCase() &&
+      (!user.password ||
+        !currentPassword ||
+        !(await bcrypt.compare(currentPassword, user.password)))
+    )
+      return NextResponse.json(
+        { error: "Current password required to change email" },
+        { status: 403 },
+      );
+    const data = await prisma.user.update({
+      where: { id: session.user.id },
+      data: { name, email },
+      select: { name: true, email: true, createdAt: true },
+    });
+    return NextResponse.json({ success: true, data });
   } catch (error) {
-    console.error('Profile PUT error:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    if ((error as { code?: string })?.code === "P2002")
+      return NextResponse.json(
+        { error: "Email already in use" },
+        { status: 409 },
+      );
+    return NextResponse.json(
+      { error: "Unable to update profile" },
+      { status: 500 },
+    );
   }
-} 
+}
