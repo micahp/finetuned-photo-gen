@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Fine Photos",
+    "slug": "fine-photos",
+    "scheme": "finephotos",
+    "version": "0.1.0",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#111017",
+    "ios": { "bundleIdentifier": "com.innovativehype.finephotos" },
+    "android": { "package": "com.innovativehype.finephotos" },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose photos for editing, animation or model training.",
+          "cameraPermission": "Take a photo to edit in Fine Photos.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-video",
+      "expo-sharing"
+    ]
+  }
+}

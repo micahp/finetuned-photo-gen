@@ -1,0 +1,936 @@
+{
+  "cookies": [
+    [
+      "h2",
+      "What Are Cookies"
+    ],
+    [
+      "p",
+      "Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better experience by remembering your preferences and analyzing how you use our service."
+    ],
+    [
+      "h2",
+      "How We Use Cookies"
+    ],
+    [
+      "h3",
+      "Essential Cookies"
+    ],
+    [
+      "p",
+      "These cookies are necessary for the website to function properly:"
+    ],
+    [
+      "li",
+      "Authentication: Keep you logged in to your account"
+    ],
+    [
+      "li",
+      "Security: Protect against cross-site request forgery"
+    ],
+    [
+      "li",
+      "Session Management: Maintain your session across pages"
+    ],
+    [
+      "h3",
+      "Functional Cookies"
+    ],
+    [
+      "p",
+      "These cookies enhance your experience:"
+    ],
+    [
+      "li",
+      "Preferences: Remember your settings and preferences"
+    ],
+    [
+      "li",
+      "Language: Remember your language selection"
+    ],
+    [
+      "li",
+      "Theme: Remember your UI preferences"
+    ],
+    [
+      "h3",
+      "Analytics Cookies"
+    ],
+    [
+      "p",
+      "These cookies help us understand how you use our service:"
+    ],
+    [
+      "li",
+      "Usage Analytics: Track how you interact with our features"
+    ],
+    [
+      "li",
+      "Performance: Monitor website performance and errors"
+    ],
+    [
+      "li",
+      "A/B Testing: Test different versions of our interface"
+    ],
+    [
+      "h3",
+      "Third-Party Cookies"
+    ],
+    [
+      "p",
+      "We may use cookies from trusted third-party services:"
+    ],
+    [
+      "li",
+      "Stripe: For payment processing"
+    ],
+    [
+      "li",
+      "Vercel: For hosting and analytics"
+    ],
+    [
+      "li",
+      "Cloudflare: For security and performance"
+    ],
+    [
+      "h2",
+      "Managing Cookies"
+    ],
+    [
+      "p",
+      "You can control and manage cookies in several ways:"
+    ],
+    [
+      "h3",
+      "Browser Settings"
+    ],
+    [
+      "p",
+      "Most browsers allow you to:"
+    ],
+    [
+      "li",
+      "View and delete cookies"
+    ],
+    [
+      "li",
+      "Block cookies from specific sites"
+    ],
+    [
+      "li",
+      "Block third-party cookies"
+    ],
+    [
+      "li",
+      "Clear all cookies when you close the browser"
+    ],
+    [
+      "h3",
+      "Our Cookie Preferences"
+    ],
+    [
+      "p",
+      "You can manage your cookie preferences through our cookie banner when you first visit the site, or by updating your preferences in your account settings."
+    ],
+    [
+      "h2",
+      "Cookie Retention"
+    ],
+    [
+      "li",
+      "Session Cookies: Deleted when you close your browser"
+    ],
+    [
+      "li",
+      "Persistent Cookies: Remain until expiry date or manual deletion"
+    ],
+    [
+      "li",
+      "Authentication Cookies: Typically expire after 30 days"
+    ],
+    [
+      "li",
+      "Preference Cookies: Remain for up to 1 year"
+    ],
+    [
+      "h2",
+      "Impact of Disabling Cookies"
+    ],
+    [
+      "p",
+      "If you disable cookies, you may experience:"
+    ],
+    [
+      "li",
+      "Difficulty staying logged in"
+    ],
+    [
+      "li",
+      "Loss of personalized settings"
+    ],
+    [
+      "li",
+      "Reduced functionality of certain features"
+    ],
+    [
+      "li",
+      "Need to re-enter information frequently"
+    ],
+    [
+      "h2",
+      "Contact Us"
+    ],
+    [
+      "p",
+      "If you have questions about our use of cookies, please contact us at: theinnotivehype@gmail.com"
+    ]
+  ],
+  "dmca": [
+    [
+      "h2",
+      "Reporting Copyright Infringement"
+    ],
+    [
+      "p",
+      "Fine Photo Gen respects the intellectual property rights of others and expects our users to do the same. If you believe that content on our platform infringes your copyright, please send a written notice that includes:"
+    ],
+    [
+      "li",
+      "Your contact information (name, address, phone number, email)"
+    ],
+    [
+      "li",
+      "A description of the copyrighted work you claim has been infringed"
+    ],
+    [
+      "li",
+      "A description of where the infringing content is located on our service"
+    ],
+    [
+      "li",
+      "A statement that you have a good faith belief that the use is not authorized"
+    ],
+    [
+      "li",
+      "A statement that the information in your notice is accurate and, under penalty of perjury, that you are authorized to act on behalf of the copyright owner"
+    ],
+    [
+      "li",
+      "Your physical or electronic signature"
+    ],
+    [
+      "h2",
+      "How to Submit a DMCA Notice"
+    ],
+    [
+      "p",
+      "Send your DMCA notice to our designated agent:"
+    ],
+    [
+      "p",
+      "DMCA Agent"
+    ],
+    [
+      "p",
+      "Email: theinnotivehype@gmail.com"
+    ],
+    [
+      "p",
+      "Subject Line: \"DMCA Takedown Request\""
+    ],
+    [
+      "h2",
+      "Counter-Notification"
+    ],
+    [
+      "p",
+      "If you believe your content was removed in error, you may file a counter-notification that includes:"
+    ],
+    [
+      "li",
+      "Your contact information"
+    ],
+    [
+      "li",
+      "Identification of the removed content and its previous location"
+    ],
+    [
+      "li",
+      "A statement under penalty of perjury that you have a good faith belief the content was removed in error"
+    ],
+    [
+      "li",
+      "A statement consenting to jurisdiction of federal court in your district"
+    ],
+    [
+      "li",
+      "Your physical or electronic signature"
+    ],
+    [
+      "h2",
+      "Repeat Infringer Policy"
+    ],
+    [
+      "p",
+      "We will terminate the accounts of users who are repeat infringers of copyright in appropriate circumstances."
+    ],
+    [
+      "h2",
+      "AI-Generated Content Notice"
+    ],
+    [
+      "p",
+      "Please note that our service generates AI-created images based on user prompts and trained models. When reporting potential copyright infringement, please consider:"
+    ],
+    [
+      "li",
+      "AI-generated content may create images similar to existing works without direct copying"
+    ],
+    [
+      "li",
+      "Users may input prompts that reference copyrighted characters or concepts"
+    ],
+    [
+      "li",
+      "Training images uploaded by users must not violate copyright"
+    ],
+    [
+      "h2",
+      "Response Time"
+    ],
+    [
+      "p",
+      "We will respond to valid DMCA notices within 24-48 hours and remove infringing content promptly. Counter-notifications will be processed according to DMCA procedures."
+    ]
+  ],
+  "privacy": [
+    [
+      "h2",
+      "Information We Collect"
+    ],
+    [
+      "h3",
+      "Personal Information:"
+    ],
+    [
+      "li",
+      "Account information (name, email, password)"
+    ],
+    [
+      "li",
+      "Payment information (processed by Stripe)"
+    ],
+    [
+      "li",
+      "Profile photos and training images you upload"
+    ],
+    [
+      "li",
+      "Generated images and model data"
+    ],
+    [
+      "li",
+      "Usage analytics and app interactions"
+    ],
+    [
+      "h3",
+      "Automatically Collected:"
+    ],
+    [
+      "li",
+      "IP address, browser type, device information"
+    ],
+    [
+      "li",
+      "Cookies and similar tracking technologies"
+    ],
+    [
+      "li",
+      "Usage patterns and feature interactions"
+    ],
+    [
+      "h2",
+      "How We Use Your Information"
+    ],
+    [
+      "li",
+      "Service Delivery: Process AI image generations and model training"
+    ],
+    [
+      "li",
+      "Account Management: Maintain your account and subscription"
+    ],
+    [
+      "li",
+      "Payment Processing: Handle billing through Stripe (we don't store payment details)"
+    ],
+    [
+      "li",
+      "Communication: Send service updates and support responses"
+    ],
+    [
+      "li",
+      "Improvement: Analyze usage to improve our services"
+    ],
+    [
+      "li",
+      "Legal Compliance: Meet legal obligations and enforce our terms"
+    ],
+    [
+      "h2",
+      "Information Sharing"
+    ],
+    [
+      "p",
+      "We share your information with:"
+    ],
+    [
+      "li",
+      "AI Service Providers (Together.AI, Replicate) for image processing"
+    ],
+    [
+      "li",
+      "Payment Processors (Stripe) for billing"
+    ],
+    [
+      "li",
+      "Cloud Services (Vercel, Cloudflare) for hosting and storage"
+    ],
+    [
+      "li",
+      "Legal Requirements when required by law"
+    ],
+    [
+      "p",
+      "We DO NOT:"
+    ],
+    [
+      "li",
+      "Sell your personal information"
+    ],
+    [
+      "li",
+      "Share your images publicly without permission"
+    ],
+    [
+      "li",
+      "Use your images to train other users' models"
+    ],
+    [
+      "h2",
+      "Data Storage and Security"
+    ],
+    [
+      "li",
+      "Images stored on Cloudflare R2 with encryption"
+    ],
+    [
+      "li",
+      "Database hosted on secure cloud infrastructure"
+    ],
+    [
+      "li",
+      "Industry-standard security measures"
+    ],
+    [
+      "li",
+      "Regular security audits and updates"
+    ],
+    [
+      "h2",
+      "Your Rights"
+    ],
+    [
+      "li",
+      "Access: Request copies of your data"
+    ],
+    [
+      "li",
+      "Correction: Update incorrect information"
+    ],
+    [
+      "li",
+      "Deletion: Request account and data deletion"
+    ],
+    [
+      "li",
+      "Portability: Export your generated images"
+    ],
+    [
+      "li",
+      "Opt-out: Unsubscribe from marketing emails"
+    ],
+    [
+      "h2",
+      "International Users"
+    ],
+    [
+      "p",
+      "Our services are hosted in the US. By using our service, you consent to data transfer and processing in these jurisdictions."
+    ],
+    [
+      "h2",
+      "Children's Privacy"
+    ],
+    [
+      "p",
+      "Our service is not intended for users under 13. We do not knowingly collect information from children under 13."
+    ],
+    [
+      "h2",
+      "Contact Us"
+    ],
+    [
+      "p",
+      "If you have questions about this Privacy Policy, please contact us at: theinnotivehype@gmail.com"
+    ]
+  ],
+  "terms": [
+    [
+      "h2",
+      "Service Description"
+    ],
+    [
+      "p",
+      "Fine Photo Gen provides AI-powered image generation and personalization services through web-based and API access."
+    ],
+    [
+      "h2",
+      "Account Registration"
+    ],
+    [
+      "li",
+      "You must provide accurate information"
+    ],
+    [
+      "li",
+      "You're responsible for account security"
+    ],
+    [
+      "li",
+      "One account per person"
+    ],
+    [
+      "li",
+      "You must be 13+ years old (18+ for commercial use)"
+    ],
+    [
+      "h2",
+      "Subscription and Billing"
+    ],
+    [
+      "h3",
+      "Payment Terms:"
+    ],
+    [
+      "li",
+      "Subscriptions billed monthly/annually"
+    ],
+    [
+      "li",
+      "Processed through Stripe"
+    ],
+    [
+      "li",
+      "Auto-renewal unless cancelled"
+    ],
+    [
+      "li",
+      "No refunds for partial months"
+    ],
+    [
+      "h3",
+      "Credits and Usage:"
+    ],
+    [
+      "li",
+      "Credits reset monthly, don't roll over"
+    ],
+    [
+      "li",
+      "Usage subject to plan limits"
+    ],
+    [
+      "li",
+      "Overage may result in service suspension"
+    ],
+    [
+      "h2",
+      "Acceptable Use"
+    ],
+    [
+      "h3",
+      "You MAY:"
+    ],
+    [
+      "li",
+      "Generate images for personal and commercial use (paid plans)"
+    ],
+    [
+      "li",
+      "Upload photos of yourself for model training"
+    ],
+    [
+      "li",
+      "Share generated images with proper attribution"
+    ],
+    [
+      "h3",
+      "You MAY NOT:"
+    ],
+    [
+      "li",
+      "Upload images of other people without consent"
+    ],
+    [
+      "li",
+      "Generate inappropriate, illegal, or harmful content"
+    ],
+    [
+      "li",
+      "Violate intellectual property rights"
+    ],
+    [
+      "li",
+      "Attempt to reverse-engineer our AI models"
+    ],
+    [
+      "li",
+      "Use automated tools to exceed rate limits"
+    ],
+    [
+      "h2",
+      "Intellectual Property"
+    ],
+    [
+      "h3",
+      "Your Content:"
+    ],
+    [
+      "li",
+      "You retain ownership of uploaded photos"
+    ],
+    [
+      "li",
+      "You grant us license to process and train models"
+    ],
+    [
+      "li",
+      "Generated images: You own rights based on your plan"
+    ],
+    [
+      "h3",
+      "Our Service:"
+    ],
+    [
+      "li",
+      "We own the platform, AI models, and technology"
+    ],
+    [
+      "li",
+      "You receive a license to use our service"
+    ],
+    [
+      "li",
+      "Our trademarks and copyrights are protected"
+    ],
+    [
+      "h2",
+      "Content Policy"
+    ],
+    [
+      "p",
+      "Prohibited Content:"
+    ],
+    [
+      "li",
+      "Nudity, sexual, or adult content"
+    ],
+    [
+      "li",
+      "Violence, hate speech, or harassment"
+    ],
+    [
+      "li",
+      "Illegal activities or substances"
+    ],
+    [
+      "li",
+      "Copyrighted material without permission"
+    ],
+    [
+      "li",
+      "Deepfakes or misleading content"
+    ],
+    [
+      "li",
+      "Content involving minors"
+    ],
+    [
+      "h2",
+      "Service Availability"
+    ],
+    [
+      "li",
+      "Services provided \"as-is\""
+    ],
+    [
+      "li",
+      "No guarantee of 100% uptime"
+    ],
+    [
+      "li",
+      "Maintenance windows with notice"
+    ],
+    [
+      "li",
+      "Right to suspend accounts for violations"
+    ],
+    [
+      "h2",
+      "Limitation of Liability"
+    ],
+    [
+      "p",
+      "Our liability is limited to the amount you've paid in the past 12 months. We're not liable for indirect, consequential, or punitive damages."
+    ],
+    [
+      "h2",
+      "Termination"
+    ],
+    [
+      "p",
+      "We may terminate your account for:"
+    ],
+    [
+      "li",
+      "Terms of service violations"
+    ],
+    [
+      "li",
+      "Illegal activities"
+    ],
+    [
+      "li",
+      "Chargebacks or payment issues"
+    ],
+    [
+      "li",
+      "Inactive accounts (after notice)"
+    ],
+    [
+      "p",
+      "Upon termination:"
+    ],
+    [
+      "li",
+      "Access immediately revoked"
+    ],
+    [
+      "li",
+      "Generated images remain available for 30 days"
+    ],
+    [
+      "li",
+      "No refund for unused credits"
+    ],
+    [
+      "h2",
+      "Contact Us"
+    ],
+    [
+      "p",
+      "If you have questions about these Terms of Service, please contact us at: theinnotivehype@gmail.com"
+    ]
+  ],
+  "terms-of-use": [
+    [
+      "h2",
+      "License to Use"
+    ],
+    [
+      "p",
+      "We grant you a limited, non-exclusive, revocable license to use our service according to these terms and your subscription plan."
+    ],
+    [
+      "h2",
+      "User Responsibilities"
+    ],
+    [
+      "li",
+      "Comply with all applicable laws"
+    ],
+    [
+      "li",
+      "Respect others' intellectual property"
+    ],
+    [
+      "li",
+      "Use reasonable bandwidth and resources"
+    ],
+    [
+      "li",
+      "Report violations or security issues"
+    ],
+    [
+      "h2",
+      "Generated Image Rights"
+    ],
+    [
+      "li",
+      "Free Plan: Personal use only, with attribution"
+    ],
+    [
+      "li",
+      "Paid Plans: Commercial use permitted without attribution"
+    ],
+    [
+      "li",
+      "All Plans: No resale of raw generated images as stock photos"
+    ],
+    [
+      "h2",
+      "Model Training"
+    ],
+    [
+      "li",
+      "Training uses only your uploaded photos"
+    ],
+    [
+      "li",
+      "Models are private to your account"
+    ],
+    [
+      "li",
+      "We may use aggregated, anonymized data for service improvement"
+    ],
+    [
+      "h2",
+      "AI Ethics and Safety"
+    ],
+    [
+      "h3",
+      "Content Filtering:"
+    ],
+    [
+      "li",
+      "Automated content moderation for harmful content"
+    ],
+    [
+      "li",
+      "Human review for reported violations"
+    ],
+    [
+      "li",
+      "Proactive bias detection and mitigation"
+    ],
+    [
+      "h3",
+      "Consent and Identity:"
+    ],
+    [
+      "li",
+      "Only upload photos of yourself or with explicit consent"
+    ],
+    [
+      "li",
+      "No creation of non-consensual intimate images"
+    ],
+    [
+      "li",
+      "No impersonation of public figures or celebrities"
+    ],
+    [
+      "h2",
+      "API Usage (if applicable)"
+    ],
+    [
+      "li",
+      "Rate limits apply per plan"
+    ],
+    [
+      "li",
+      "No automated abuse or scraping"
+    ],
+    [
+      "li",
+      "Maintain API key security"
+    ],
+    [
+      "li",
+      "Commercial use requires paid plan"
+    ],
+    [
+      "h2",
+      "Platform Usage Guidelines"
+    ],
+    [
+      "h3",
+      "Acceptable Use:"
+    ],
+    [
+      "li",
+      "Creative and artistic expression"
+    ],
+    [
+      "li",
+      "Professional content creation"
+    ],
+    [
+      "li",
+      "Personal entertainment and exploration"
+    ],
+    [
+      "li",
+      "Educational and research purposes"
+    ],
+    [
+      "h3",
+      "Prohibited Activities:"
+    ],
+    [
+      "li",
+      "Generating misleading or false information"
+    ],
+    [
+      "li",
+      "Creating content that violates others' rights"
+    ],
+    [
+      "li",
+      "Attempting to circumvent safety measures"
+    ],
+    [
+      "li",
+      "Using service for illegal activities"
+    ],
+    [
+      "h2",
+      "Quality and Performance"
+    ],
+    [
+      "li",
+      "AI-generated content quality may vary"
+    ],
+    [
+      "li",
+      "No guarantee of specific artistic outcomes"
+    ],
+    [
+      "li",
+      "Processing times depend on system load"
+    ],
+    [
+      "li",
+      "We strive for continuous improvement"
+    ],
+    [
+      "h2",
+      "Contact Us"
+    ],
+    [
+      "p",
+      "If you have questions about these Terms of Use, please contact us at: theinnotivehype@gmail.com"
+    ]
+  ]
+}
